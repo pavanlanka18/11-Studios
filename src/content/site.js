@@ -22,15 +22,18 @@ export const hero = {
   trackBar: ['V1 Reel', 'V2 Work', 'A1 Services', 'M Pricing', 'End Contact'],
 }
 
-export const showreel = {
-  status: 'pending', // needs showreel.mp4 + WebM + 1920×1080 poster + runtime
-  label: 'Showreel 2026',
-  line: 'Scroll to scrub the reel.',
-}
 
-// Real reels only (9:16). Each needs slug, title, category (A01–A06), oneLine, thumb (1080×1920); optional client, runtime. At least 3 to show the section.
+// Real reels only (9:16). Each needs slug, title, category (A01–A06), oneLine, thumb (1080×1920); optional client, runtime, video (path to the mp4). At least 3 to show them.
 export const projects = []
 export const work = { heading: 'Selected sequences.', minimum: 3 }
+
+// The one landscape film (16:9) under the reels, or null. Needs title, category, oneLine, poster (1920×1080); optional client, runtime, video.
+export const film = null
+
+// Social pages we manage, shown as result cards. Real numbers only, with the client's permission. Each needs:
+// handle, platform ('instagram' | 'youtube'), audience ('412K followers'), growth (number, shown as %),
+// stats: { views, engagement, followers }, services: ['…'], idea; optional photo (square), reel (a reel's slug).
+export const pages = []
 
 export const about = {
   heading: 'Not just edits.',
