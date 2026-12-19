@@ -2,20 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="11 Studio — Creative Media Agency helping creators, brands, and businesses become impossible to ignore through world-class editing and storytelling." />
-    <meta property="og:title" content="11 Studio | Creative Media Agency — Turning Ideas Into Impact" />
-    <meta property="og:description" content="Premium content for creators, businesses, and brands ready to stand out. Video Editing, Content Creation, Digital Storytelling & More." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="11 Studio | Creative Media Agency — Turning Ideas Into Impact" />
-    <meta name="twitter:description" content="Premium content for creators, businesses, and brands ready to stand out. Video Editing, Content Creation, Digital Storytelling & More." />
-    <!-- Google Fonts: Oswald + Sora + JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-    <title>11 Studio | Creative Media Agency — Turning Ideas Into Impact</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <!-- Title/description from CONTENT.md are DRAFT; this short title uses only approved copy until they're approved. -->
+    <title>11 Studio · Independent Creative Studio</title>
+    <link rel="icon" type="image/webp" href="/brand/eleven-mark-120.webp" />
+    <link rel="preload" as="image" href="/brand/eleven-mark.webp" fetchpriority="high" />
+    <script>
+      // Set motion before first paint so smooth scrolling / animations match the saved choice.
+      try {
+        var m = localStorage.getItem('motion')
+        document.documentElement.dataset.motion = m === 'on' || m === 'off' ? m : matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
