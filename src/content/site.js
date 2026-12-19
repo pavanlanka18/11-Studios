@@ -84,7 +84,7 @@ export const why = {
 }
 
 export const pipeline = {
-  heading: 'From raw idea to final cut.',
+  heading: 'Our Creative Process',
   label: 'Production pipeline',
   // The client's own five steps, word for word.
   stages: [
