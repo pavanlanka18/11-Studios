@@ -1,3 +1,4 @@
+import Socials from '../components/Socials.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { contact, services, studio } from '../content/site.js'
 import { isVisible } from '../lib/pending.js'
@@ -75,8 +76,17 @@ export default function Contact({ num, preset }) {
                 <a className="contact-email" href={`mailto:${studio.email.value}`}>{studio.email.value}</a>
               </>
             )}
-            {isVisible(studio.socials) && studio.socials.status !== 'ready' && (
-              <p className="mono is-pending" style={{ margin: '28px 0 0', outlineOffset: 4 }}>Pending · {studio.socials.label}</p>
+            {isVisible(studio.phone) && (
+              <>
+                <p className="mono" style={{ margin: '24px 0 0' }}>Phone</p>
+                <a className="contact-email" href={studio.phone.href}>{studio.phone.value}</a>
+              </>
+            )}
+            {isVisible(studio.socials) && (
+              <>
+                <p className="mono" style={{ margin: '24px 0 0' }}>Follow</p>
+                <Socials className="contact-socials" />
+              </>
             )}
           </div>
 

@@ -1,3 +1,4 @@
+import Socials from '../components/Socials.jsx'
 import { footer, studio } from '../content/site.js'
 import { isVisible, pendingClass } from '../lib/pending.js'
 
@@ -21,7 +22,10 @@ export default function Footer({ links }) {
       <div className="wrap footer-bottom">
         <span>{footer.copyright} · {studio.location}</span>
         {isVisible(studio.legal) && studio.legal.status !== 'ready' && (
-          <span className="mono is-pending" style={{ outlineOffset: 4 }}>Pending · socials · {studio.legal.label}</span>
+          <span className="mono is-pending" style={{ outlineOffset: 4 }}>Pending · {studio.legal.label}</span>
+        )}
+        {isVisible(studio.socials) && (
+          <Socials />
         )}
         <a href="#top">Back to top ↑</a>
       </div>

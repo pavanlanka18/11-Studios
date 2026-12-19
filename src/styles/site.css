@@ -351,7 +351,12 @@ html[data-motion='on'] .faq .plus { transition: transform 0.2s; }
 .contact-grid { margin-top: 56px; display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 96px); }
 .contact-info { flex: 0 1 340px; min-width: 0; }
 .contact-info .lede { margin: 0; }
-.contact-email { display: inline-block; margin-top: 6px; padding: 6px 0; font-size: 22px; font-weight: 700; }
+.contact-email { display: inline-block; margin-top: 6px; padding: 6px 0; font-size: 22px; font-weight: 700; overflow-wrap: anywhere; }
+.socials { display: flex; gap: 10px; }
+.socials a { width: 44px; height: 44px; border: 1px solid var(--dk-line-2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--dk-text); }
+.socials a:hover, .socials a:focus-visible { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+html[data-motion='on'] .socials a { transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+.contact-socials { margin-top: 10px; }
 .form { flex: 1 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px; }
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field.wide, .form-foot, .form-status { grid-column: 1 / -1; }

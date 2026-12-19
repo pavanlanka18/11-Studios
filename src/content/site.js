@@ -6,8 +6,16 @@ export const studio = {
   name: '11 Studio Media',
   location: 'Visakhapatnam, India',
   founded: '2025',
-  email: { value: 'hello@11studio.in', status: 'ready' },
-  socials: { status: 'pending', label: 'WhatsApp · Instagram · YouTube · LinkedIn' },
+  email: { value: '11studio@gmail.com', status: 'ready' },
+  phone: { value: '+91 88863 11223', href: 'tel:+918886311223', status: 'ready' },
+  socials: {
+    status: 'ready',
+    items: [
+      { label: 'Instagram', href: 'https://www.instagram.com/11studio.media/' },
+      { label: 'Facebook', href: 'https://www.facebook.com/share/1DusR5aAfx/' },
+      { label: 'LinkedIn', href: 'https://in.linkedin.com/in/ellabelli-priyatham-773265361' },
+    ],
+  },
   legal: { status: 'pending', label: 'Privacy Policy · Terms' },
 }
 
@@ -145,7 +153,7 @@ export const contact = {
   button: 'Send enquiry',
   sending: 'Sending…',
   success: 'Thanks, your enquiry is in. We’ll reply within 24 hours.',
-  error: 'That didn’t go through. Your message is still here. Please try again, or email us at hello@11studio.in.',
+  error: 'That didn’t go through. Your message is still here. Please try again, or email us at 11studio@gmail.com.',
 }
 
 export const footer = {
