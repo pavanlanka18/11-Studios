@@ -71,8 +71,10 @@ export const services = {
 }
 
 export const why = {
-  heading: 'Why Choose 11 Studio Media?',
-  label: 'Why us',
+  lead: 'Why choose',
+  highlight: '11 Studio Media?',
+  label: 'Why us · 6 reasons',
+  tagline: 'Creative Ideas. Digital Experiences. Brand Growth.',
   items: [
     'Creative and strategic thinking',
     'Multiple digital services under one roof',

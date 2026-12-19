@@ -242,7 +242,31 @@ a.play-sq:hover { background: var(--ink); color: #fff; }
 .approach li { padding: 24px 24px 0 0; }
 .approach .h3 { margin-top: 10px; font-size: 30px; }
 .approach p { margin: 10px 0 0; color: var(--muted); }
-.approach.why { margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); row-gap: 32px; }
+.why-band { margin-top: var(--gap-section); padding-block: clamp(64px, 8vw, 104px) clamp(48px, 6vw, 88px); }
+.dk .head.ruled { border-bottom-color: var(--dk-text); }
+.bento { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.why-brand { grid-row: span 2; position: relative; overflow: hidden; border-radius: 16px; background: var(--cobalt); color: #fff; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-width: 0; }
+.why-brand::before { content: ''; position: absolute; right: -40px; bottom: -30px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgb(255 255 255 / 0.28), transparent 68%); }
+.why-brand > * { position: relative; }
+.dk .why-brand .mono { color: #fff; font-size: 12px; }
+.why-brand img { align-self: center; height: 210px; width: auto; filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.35)); }
+.why-brand p { margin: 0; font-weight: 800; font-stretch: 75%; font-size: 34px; line-height: 0.98; text-transform: uppercase; }
+.why-card { min-width: 0; min-height: 232px; border-radius: 16px; background: #1A1A1A; border: 1px solid var(--dk-line); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.why-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.why-card-top .tag { font-size: 12px; }
+.why-icon { width: 52px; height: 52px; border-radius: 12px; background: #232744; color: var(--cobalt-light); display: flex; align-items: center; justify-content: center; }
+.why-card .h3 { margin: auto 0 0; font-size: 28px; text-transform: uppercase; }
+.why-card:hover { background: var(--cobalt); border-color: var(--cobalt); }
+.why-card:hover .why-icon { background: #fff; color: var(--cobalt); }
+.why-card:hover .tag { color: #fff; }
+html[data-motion='on'] .why-card { transition: background 0.25s, border-color 0.25s, transform 0.25s; }
+html[data-motion='on'] .why-card .why-icon { transition: background 0.25s, color 0.25s; }
+html[data-motion='on'] .why-card:hover { transform: translateY(-4px); }
+.why-strip { margin-top: 40px; border-top: 1px solid var(--dk-line); }
+.why-strip .ticks { margin-top: 0; }
+.why-strip-labels { margin-top: 4px; display: flex; justify-content: space-between; font-size: 11px; }
+@media (max-width: 1100px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .why-brand { grid-column: 1 / -1; grid-row: auto; min-height: 360px; } }
+@media (max-width: 640px) { .bento { grid-template-columns: minmax(0, 1fr); } .why-card { min-height: 0; } .why-card .h3 { margin-top: 8px; font-size: 26px; } .why-brand img { height: 170px; } }
 
 /* Services: edit decision list */
 .edl { border-top: 2px solid var(--ink); }
