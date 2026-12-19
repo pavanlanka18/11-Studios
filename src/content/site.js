@@ -74,7 +74,7 @@ export const why = {
   lead: 'Why choose',
   highlight: '11 Studio Media?',
   label: 'Why us · 6 reasons',
-  tagline: 'Creative Ideas. Digital Experiences. Brand Growth.',
+  lockup: { word: 'Studio', sub: 'Creative Media' }, // as on the owner's logo sign
   items: [
     'Creative and strategic thinking',
     'Multiple digital services under one roof',

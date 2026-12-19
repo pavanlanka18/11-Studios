@@ -1,4 +1,4 @@
-import { studio, why } from '../content/site.js'
+import { hero, why } from '../content/site.js'
 
 // One icon per reason, in the order of why.items.
 const ICONS = [
@@ -21,10 +21,13 @@ export default function Why({ num }) {
           <span className="mono"><span className="tag">{num}</span> · {why.label}</span>
         </div>
         <div className="bento">
-          <div className="why-brand">
-            <span className="mono">{studio.name} · {studio.location.split(',')[0]}</span>
+          {/* Logo lockup, after the owner's sign: mark, wordmark, divider, sub line, focus tags. */}
+          <div className="why-brand" role="img" aria-label={`11 ${why.lockup.word} ${why.lockup.sub}. ${hero.eyebrow}`}>
             <img src="/brand/eleven-mark.webp" alt="" width="470" height="610" loading="lazy" />
-            <p>{why.tagline}</p>
+            <span className="lk-word">{why.lockup.word}</span>
+            <span className="lk-rule"><i /></span>
+            <span className="lk-sub">{why.lockup.sub}</span>
+            <span className="lk-tags">{hero.eyebrow.split('|').map((t) => <span key={t}>{t.trim()}</span>)}</span>
           </div>
           {why.items.map((t, i) => (
             <article key={t} className="why-card">
