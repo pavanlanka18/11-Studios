@@ -242,7 +242,7 @@ a.play-sq:hover { background: var(--ink); color: #fff; }
 .approach li { padding: 24px 24px 0 0; }
 .approach .h3 { margin-top: 10px; font-size: 30px; }
 .approach p { margin: 10px 0 0; color: var(--muted); }
-.about-media { margin-top: 48px; aspect-ratio: 21 / 9; }
+.approach.why { margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); row-gap: 32px; }
 
 /* Services: edit decision list */
 .edl { border-top: 2px solid var(--ink); }

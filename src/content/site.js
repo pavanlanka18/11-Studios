@@ -3,8 +3,8 @@
 // 'pending' = missing (TODO(owner)). Only 'ready' renders in a production build.
 
 export const studio = {
-  name: '11 Studio',
-  location: 'India · Working worldwide',
+  name: '11 Studio Media',
+  location: 'Visakhapatnam, India',
   founded: '2025',
   email: { value: 'hello@11studio.in', status: 'ready' },
   socials: { status: 'pending', label: 'WhatsApp · Instagram · YouTube · LinkedIn' },
@@ -12,7 +12,7 @@ export const studio = {
 }
 
 export const hero = {
-  eyebrow: 'Independent Creative Studio',
+  eyebrow: 'Digital Marketing | Branding | Advertising',
   headline: 'We make creators & brands',
   highlight: 'impossible to ignore.',
   support: 'Video production, bold identities and digital experiences. Made with intention. Built to make an impact.',
@@ -41,7 +41,7 @@ export const about = {
   body: {
     status: 'draft',
     paragraphs: [
-      '11 Studio is a multidisciplinary creative studio from India, bringing storytelling, design, production and technology together under one roof. We started in 2025 with one laptop, an iPhone and a belief that every brand deserves work that looks world-class, whatever its size.',
+      '11 Studio Media is a multidisciplinary creative studio from Visakhapatnam, India, bringing storytelling, design, production and technology together under one roof. We started in 2025 with one laptop, an iPhone and a belief that every brand deserves work that looks world-class, whatever its size.',
       'Every project starts with an idea and ends with a story people remember. We plan before we shoot, design with purpose, and edit every frame with intent.',
     ],
   },
@@ -53,20 +53,33 @@ export const about = {
       { title: 'Built to perform', text: 'Made for the platforms where your audience actually is.' },
     ],
   },
-  media: { status: 'pending', label: 'Team photo or BTS clip' },
 }
 
 export const services = {
   heading: 'Six tracks. One story.',
   label: 'The creative tracks',
   cta: 'Discuss This Service',
+  // Names and descriptions are the client's own words; deliverables are phrases taken from those descriptions.
   items: [
-    { id: 'A01', name: 'Video Production & Editing', desc: 'Reels, YouTube videos, brand films and promotional videos.', deliverables: ['Reels', 'YouTube videos', 'Brand films', 'Promotional videos'] },
-    { id: 'A02', name: 'Graphic Design & Branding', desc: 'Logos, brand identity, posters, brochures and social media designs.', deliverables: ['Logos', 'Brand identity', 'Posters', 'Brochures', 'Social media designs'] },
-    { id: 'A03', name: 'Motion Graphics', desc: 'Animated advertisements, logo animation and promotional graphics.', deliverables: ['Animated ads', 'Logo animation', 'Promotional graphics'] },
-    { id: 'A04', name: 'Digital & Social Media Marketing', desc: 'Instagram management, content strategy, Google Ads and Meta Ads.', deliverables: ['Instagram management', 'Content strategy', 'Google Ads', 'Meta Ads'] },
-    { id: 'A05', name: 'Website Design & Development', desc: 'Business websites, landing pages and e-commerce websites.', deliverables: ['Business websites', 'Landing pages', 'E-commerce websites'] },
-    { id: 'A06', name: 'Brand Promotions & Advertising', desc: 'Complete brand campaigns, product promotions and advertising.', deliverables: ['Brand campaigns', 'Product promotions', 'Advertising'] },
+    { id: 'A01', name: 'Digital Marketing', desc: 'Strategic digital marketing solutions that help businesses improve their online visibility and reach potential customers.', deliverables: [] },
+    { id: 'A02', name: 'Branding & Graphic Design', desc: 'Build a memorable brand identity through creative design, visual communication and consistent brand presentation.', deliverables: ['Brand identity', 'Creative design', 'Visual communication', 'Brand presentation'] },
+    { id: 'A03', name: 'Video Production & Motion Graphics', desc: 'Create engaging videos, promotional content, advertisements and motion graphics that bring your brand story to life.', deliverables: ['Videos', 'Promotional content', 'Advertisements', 'Motion graphics'] },
+    { id: 'A04', name: 'Social Media Management', desc: 'Build a consistent social media presence through content planning, creative posts, reels, publishing and audience engagement.', deliverables: ['Content planning', 'Creative posts', 'Reels', 'Publishing', 'Audience engagement'] },
+    { id: 'A05', name: 'Website Design & Development', desc: 'Professional, responsive websites designed to showcase your business, communicate your value and generate enquiries.', deliverables: [] },
+    { id: 'A06', name: 'Advertising & Performance Marketing', desc: 'Reach the right audience through Google Ads and Meta Ads, supported by campaign strategy and performance tracking.', deliverables: ['Google Ads', 'Meta Ads', 'Campaign strategy', 'Performance tracking'] },
+  ],
+}
+
+export const why = {
+  heading: 'Why Choose 11 Studio Media?',
+  label: 'Why us',
+  items: [
+    'Creative and strategic thinking',
+    'Multiple digital services under one roof',
+    'Professional content and visual production',
+    'Business-focused marketing solutions',
+    'Consistent brand communication',
+    'Customized solutions for different business needs',
   ],
 }
 
@@ -113,7 +126,7 @@ export const faq = {
     { q: 'How long does production take?', a: null, status: 'pending' },
     { q: 'Are revisions included?', a: null, status: 'pending' },
     { q: 'Can I request a custom package?', a: 'Yes. Choose “Get a Custom Quote” and tell us what you need, and we’ll put together a plan and price for you.', status: 'draft' },
-    { q: 'What services does 11 Studio provide?', a: 'Video production and editing, graphic design and branding, motion graphics, digital and social media marketing, website design and development, and brand promotions and advertising.', status: 'ready' },
+    { q: 'What services does 11 Studio Media provide?', a: 'Digital marketing, branding and graphic design, video production and motion graphics, social media management, website design and development, and advertising and performance marketing.', status: 'ready' },
     { q: 'What happens after project delivery?', a: null, status: 'pending' },
     { q: 'How does the payment process work?', a: null, status: 'pending' },
   ],
@@ -133,5 +146,5 @@ export const contact = {
 
 export const footer = {
   line: { value: 'Independent creative studio. Video, design and digital, made with intention.', status: 'draft' },
-  copyright: '© 2026 11 Studio. All rights reserved.',
+  copyright: '© 2026 11 Studio Media. All rights reserved.',
 }

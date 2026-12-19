@@ -22,7 +22,7 @@ export default function Services({ num, onChoose }) {
                 <span className="edl-sign" aria-hidden="true">{on ? '−' : '+'}</span>
               </button>
               <div id={`svc-${s.id}`} className="edl-panel" hidden={!on}>
-                <ul aria-label={`${s.name} deliverables`}>{s.deliverables.map((d) => <li key={d}>{d}</li>)}</ul>
+                {s.deliverables.length > 0 && <ul aria-label={`${s.name} deliverables`}>{s.deliverables.map((d) => <li key={d}>{d}</li>)}</ul>}
                 <button type="button" className="btn sm" onClick={() => onChoose({ service: s.name })}>{services.cta} →</button>
               </div>
             </li>

@@ -6,10 +6,10 @@ export default function Footer({ links }) {
     <footer className="footer dk">
       <div className="wrap footer-top">
         <div className="footer-brand">
-          <img src="/brand/eleven-mark.webp" alt="11 Studio" width="470" height="610" loading="lazy" />
+          <img src="/brand/eleven-mark.webp" alt="11 Studio Media" width="470" height="610" loading="lazy" />
           <div>
-            <p style={{ fontWeight: 600, fontSize: 18, letterSpacing: '0.36em', fontStretch: '110%' }}>STUDIO</p>
-            <p style={{ marginTop: 6, fontSize: 12, letterSpacing: '0.24em', color: 'var(--dk-muted)' }}>CREATIVE MEDIA</p>
+            <p style={{ fontWeight: 600, fontSize: 18, letterSpacing: '0.36em', fontStretch: '110%' }}>STUDIO MEDIA</p>
+            <p style={{ marginTop: 6, fontSize: 12, letterSpacing: '0.24em', color: 'var(--dk-muted)' }}>{studio.location.toUpperCase()}</p>
           </div>
         </div>
         {isVisible(footer.line) && <p className={`footer-line ${pendingClass(footer.line)}`}>{footer.line.value}</p>}

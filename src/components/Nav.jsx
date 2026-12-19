@@ -30,9 +30,9 @@ function MotionToggle() {
 
 function Brand({ onClick }) {
   return (
-    <a href="#top" className="brand" aria-label="11 Studio, back to top" onClick={onClick}>
+    <a href="#top" className="brand" aria-label="11 Studio Media, back to top" onClick={onClick}>
       <img src="/brand/eleven-mark-120.webp" alt="" width="92" height="120" />
-      <span className="wordmark" aria-hidden="true">STUDIO</span>
+      <span className="wordmark" aria-hidden="true">STUDIO MEDIA</span>
     </a>
   )
 }

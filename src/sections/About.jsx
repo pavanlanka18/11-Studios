@@ -3,7 +3,7 @@ import { isVisible, pendingClass } from '../lib/pending.js'
 import DevFlag from '../components/DevFlag.jsx'
 
 export default function About({ num }) {
-  const { body, approach, media } = about
+  const { body, approach } = about
   return (
     <section id="about" className="wrap section" aria-labelledby="about-title">
       <div className="split">
@@ -34,7 +34,6 @@ export default function About({ num }) {
               <DevFlag item={approach} />
             </div>
           )}
-          {isVisible(media) && <div className="slot about-media is-pending">Pending · {media.label}</div>}
         </div>
       </div>
     </section>

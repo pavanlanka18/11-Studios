@@ -5,15 +5,15 @@ import DevFlag from '../components/DevFlag.jsx'
 const categoryName = (id) => services.items.find((s) => s.id === id)?.name ?? id
 const code = (prefix, i) => `${prefix}${String(i + 1).padStart(2, '0')}`
 
-// Dev-only stand-ins, drawn with the same components as real content.
-const REEL_STUBS = ['A01', 'A03', 'A04', 'A06'].map((category, i) => ({
-  slug: `stub-${i}`, title: '[Project title]', category, runtime: '[0:30]', client: '[Client]', oneLine: '[One line, 20 words max.]',
+// "Coming soon" stand-ins, drawn with the same components as real content; shown (also live) until real content exists.
+// Field shapes for real items are documented in content/site.js. No invented names or numbers here.
+const REEL_STUBS = ['A03', 'A04', 'A02', 'A06'].map((category, i) => ({
+  slug: `stub-${i}`, title: 'Coming soon', category, oneLine: 'New reel on the way.',
 }))
-const FILM_STUB = { title: '[Film title]', category: 'A01', runtime: '[MM:SS]', client: '[Client]', oneLine: '[One line about the film, 20 words max.]' }
-const PAGE_STUBS = ['instagram', 'youtube', 'instagram'].map((platform, i) => ({
-  stub: true, handle: `@[${i === 2 ? 'brand' : 'creator'}.handle]`, platform, audience: platform === 'youtube' ? '[0.0M] subscribers' : '[000K] followers',
-  growth: 80 - i * 8, growthText: '[00]', stats: { views: '[0.0M]', engagement: '[0.0%]', followers: '[+00K]' },
-  services: ['[Service delivered]', '[Service delivered]'], idea: '[One or two sentences on the concept behind the reel, in plain words.]',
+const FILM_STUB = { title: 'Coming soon', category: 'A03', oneLine: 'Our featured film is on the way.' }
+const PAGE_STUBS = ['instagram', 'youtube', 'instagram'].map((platform) => ({
+  handle: 'Coming soon', platform, audience: '—', growth: 0, growthText: '—', stats: { views: '—', engagement: '—', followers: '—' },
+  services: [], idea: 'Results from the pages we manage will appear here, shared with our clients’ permission.',
 }))
 
 const PlayIcon = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
@@ -91,7 +91,7 @@ function PageCard({ p, i }) {
   return (
     <article className={`page-card${i === 0 ? ' featured' : ''}`}>
       <div className="page-top">
-        {p.photo ? <img className="avatar" src={p.photo} alt="" width="56" height="56" loading="lazy" /> : <div className="avatar slot">Photo</div>}
+        {p.photo ? <img className="avatar" src={p.photo} alt="" width="56" height="56" loading="lazy" /> : <div className="avatar slot" aria-hidden="true" />}
         <div className="page-who">
           <span className="page-handle">{p.handle}</span>
           <span className="page-platform"><PlatformIcon platform={p.platform} id={`ig-icon-${i}`} />{p.platform === 'youtube' ? 'YouTube' : 'Instagram'}</span>
@@ -115,19 +115,21 @@ function PageCard({ p, i }) {
         <div><dt>Engagement rate</dt><dd>{p.stats.engagement}</dd></div>
         <div><dt>Follower growth</dt><dd>{p.stats.followers}</dd></div>
       </dl>
-      <div className="page-box">
-        <p className="mono">What we did</p>
-        <ul>
-          {p.services.map((s, k) => (
-            <li key={k}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{s}</li>
-          ))}
-        </ul>
-      </div>
+      {p.services.length > 0 && (
+        <div className="page-box">
+          <p className="mono">What we did</p>
+          <ul>
+            {p.services.map((s, k) => (
+              <li key={k}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{s}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="page-box idea">
         <p className="mono">The idea</p>
         <p>{p.idea}</p>
       </div>
-      {(reelIndex >= 0 || p.stub) && (
+      {reelIndex >= 0 && (
         <a className="page-link" href={reelIndex >= 0 ? `#reel-${p.reel}` : '#work'}>
           <span className="tag">{code('R', reelIndex >= 0 ? reelIndex : i)}</span> Watch the reel →
         </a>
@@ -138,19 +140,19 @@ function PageCard({ p, i }) {
 
 function Part({ n, label, pending, children }) {
   return (
-    <div className={pending ? 'is-pending work-part' : 'work-part'}>
+    <div className={pending && SHOW_PENDING ? 'is-pending work-part' : 'work-part'}>
       <div className="part-label mono"><span className="tag">V2.{n}</span><span>{label}</span></div>
       {children}
     </div>
   )
 }
 
-// Production shows each part only once its real content exists (App hides the section when none does); dev shows stubs.
+// Each part shows its real content once it exists, and "Coming soon" frames until then; dev also flags what's missing.
 export default function Work({ num }) {
   const realReels = projects.length >= work.minimum
-  const reels = realReels ? projects : SHOW_PENDING ? REEL_STUBS : []
-  const f = film ?? (SHOW_PENDING ? FILM_STUB : null)
-  const cards = pages.length ? pages : SHOW_PENDING ? PAGE_STUBS : []
+  const reels = realReels ? projects : REEL_STUBS
+  const f = film ?? FILM_STUB
+  const cards = pages.length ? pages : PAGE_STUBS
 
   return (
     <section id="work" className="section" aria-labelledby="work-title">

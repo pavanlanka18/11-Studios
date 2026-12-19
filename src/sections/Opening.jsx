@@ -35,7 +35,7 @@ export default function Opening() {
     <section id="opening" className="dk" aria-labelledby="opening-title">
       <div className="wrap">
         <div className="slate mono">
-          <span>Prod · 11 Studio</span>
+          <span>Prod · {studio.name}</span>
           <span>Scene 01 · Opening</span>
           <span>{studio.location}</span>
           <span className="tag" ref={tc} aria-hidden="true">TC 00:00:00:00</span>
