@@ -86,11 +86,13 @@ export const why = {
 export const pipeline = {
   heading: 'From raw idea to final cut.',
   label: 'Production pipeline',
+  // The client's own five steps, word for word.
   stages: [
-    { n: '01', name: 'Discovery', text: 'Understand the client’s goals, target audience, requirements and creative vision.' },
-    { n: '02', name: 'Creative Direction', text: 'Define the strategy, visual identity, storytelling approach and production plan.' },
-    { n: '03', name: 'Production', text: 'Execute the design, filming, editing, animation or development process.' },
-    { n: '04', name: 'Final Delivery', text: 'Review, refine, approve and deliver the completed project.' },
+    { n: '01', name: 'Discover', text: 'Understand your business, audience and objectives.' },
+    { n: '02', name: 'Strategize', text: 'Develop a creative and marketing strategy.' },
+    { n: '03', name: 'Create', text: 'Design, produce and develop your digital assets.' },
+    { n: '04', name: 'Launch', text: 'Publish content and execute marketing campaigns.' },
+    { n: '05', name: 'Optimize', text: 'Review performance and improve results.' },
   ],
 }
 
