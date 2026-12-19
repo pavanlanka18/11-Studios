@@ -11,7 +11,9 @@ test('formatTimecode', () => {
 })
 
 test('validateEnquiry', () => {
-  assert.deepEqual(Object.keys(validateEnquiry({})), ['name', 'email', 'service', 'description'])
-  assert.deepEqual(validateEnquiry({ name: 'A', email: 'a@b.co', service: 'Motion Graphics', description: 'x' }), {})
-  assert.equal(validateEnquiry({ name: ' ', email: 'not-an-email', service: 'x', description: 'x' }).email, 'Please enter a valid email address.')
+  assert.deepEqual(Object.keys(validateEnquiry({})), ['name', 'phone', 'service'])
+  assert.deepEqual(validateEnquiry({ name: 'A', phone: '+91 88863 11223', service: 'Branding' }), {})
+  assert.deepEqual(validateEnquiry({ name: 'A', phone: '8886311223', service: 'Branding' }), {})
+  for (const phone of ['12345', 'call me', '+91 88863 11223 4455 66', 'a8886311223'])
+    assert.equal(validateEnquiry({ name: 'A', phone, service: 'x' }).phone, 'Please enter a valid phone number.')
 })

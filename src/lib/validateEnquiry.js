@@ -2,8 +2,9 @@
 export function validateEnquiry(v) {
   const errors = {}
   if (!v.name?.trim()) errors.name = 'Please enter your name.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email?.trim() ?? '')) errors.email = 'Please enter a valid email address.'
+  const phone = v.phone?.trim() ?? ''
+  const digits = phone.replace(/\D/g, '').length
+  if (!/^\+?[\d\s()-]+$/.test(phone) || digits < 10 || digits > 15) errors.phone = 'Please enter a valid phone number.'
   if (!v.service) errors.service = 'Please choose a service.'
-  if (!v.description?.trim()) errors.description = 'Please tell us a little about the project.'
   return errors
 }

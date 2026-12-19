@@ -5,8 +5,8 @@ import { isVisible } from '../lib/pending.js'
 import { submitEnquiry } from '../lib/submitEnquiry.js'
 import { validateEnquiry } from '../lib/validateEnquiry.js'
 
-const EMPTY = { name: '', email: '', company: '', service: '', package: '', budget: '', description: '' }
-const REQUIRED = ['name', 'email', 'service', 'description']
+const EMPTY = { name: '', phone: '', company: '', service: '', package: '', budget: '', description: '' }
+const REQUIRED = ['name', 'phone', 'service']
 
 function Field({ id, label, required, error, wide, children }) {
   return (
@@ -94,8 +94,8 @@ export default function Contact({ num, preset }) {
             <Field id="name" label="Full name" required error={errors.name}>
               <input type="text" autoComplete="name" {...a11y('name')} />
             </Field>
-            <Field id="email" label="Email address" required error={errors.email}>
-              <input type="email" autoComplete="email" {...a11y('email')} />
+            <Field id="phone" label="Phone number" required error={errors.phone}>
+              <input type="tel" autoComplete="tel" inputMode="tel" {...a11y('phone')} />
             </Field>
             <Field id="company" label="Company name (optional)">
               <input type="text" autoComplete="organization" {...a11y('company')} />
@@ -107,7 +107,7 @@ export default function Contact({ num, preset }) {
                 <option>Not sure yet</option>
               </select>
             </Field>
-            <Field id="package" label="Package">
+            <Field id="package" label="Package (optional)">
               <select {...a11y('package')}>
                 <option value="">Not sure yet</option>
                 {contact.packages.map((p) => <option key={p}>{p}</option>)}
@@ -119,7 +119,7 @@ export default function Contact({ num, preset }) {
                 {contact.budgets.map((b) => <option key={b}>{b}</option>)}
               </select>
             </Field>
-            <Field id="description" label="Project description" required error={errors.description} wide>
+            <Field id="description" label="Project description (optional)" wide>
               <textarea rows={4} {...a11y('description')} />
             </Field>
             <div className="form-foot">
