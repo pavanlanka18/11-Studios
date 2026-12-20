@@ -1,4 +1,5 @@
-// Every word on the site comes from 11-studio-agent-handoff/CONTENT.md.
+// Copy comes from the owner (CONTENT.md and the client's own message, marked "client" below);
+// headings marked "draft" were written for the Spotlight redesign and await the owner's approval.
 // status: 'ready' = published; 'draft' = written for the redesign, waiting for owner approval;
 // 'pending' = missing (TODO(owner)). Only 'ready' renders in a production build.
 
@@ -20,20 +21,35 @@ export const studio = {
 }
 
 export const hero = {
-  eyebrow: 'Digital Marketing | Branding | Advertising',
-  headline: 'We make creators & brands',
-  highlight: 'impossible to ignore.',
-  support: 'Video production, bold identities and digital experiences. Made with intention. Built to make an impact.',
-  primaryCta: 'Start a Project',
+  // The headline reads: lead + highlight (serif, lit yellow by the spotlight) + tail.
+  lead: 'We make creators & brands',
+  highlight: 'impossible',
+  tail: 'to ignore.',
+  tagline: 'Creative Ideas. Digital Experiences. Brand Growth.', // client
+  intro: 'We help businesses build powerful brands and grow their digital presence through creative content, strategic marketing and innovative digital solutions.', // client
+  primaryCta: 'Explore Our Services',
+  secondaryCta: 'Let’s Work Together',
   showreelCta: { label: 'Watch Showreel', status: 'pending' },
-  scrollCue: 'Scroll to scrub the timeline',
-  trackBar: ['V1 Reel', 'V2 Work', 'A1 Services', 'M Pricing', 'End Contact'],
+  meta: ['Visakhapatnam, India', 'Est. 2025', '6 services · one team'],
+  hint: 'Move your cursor over the headline',
+  tape: ['Impossible to ignore', 'Creative Ideas', 'Digital Experiences', 'Brand Growth'],
+}
+
+// Client's own words.
+export const whatWeDo = {
+  label: 'What We Do',
+  lead: 'We turn business ideas into',
+  highlight: 'meaningful digital experiences.',
+  body: 'At 11 Studio Media, we combine creativity, technology and marketing strategy to help businesses connect with their audience, strengthen their brand identity and reach their growth goals.',
+  ingredients: ['Creativity', 'Technology', 'Marketing strategy'],
+  result: 'Growth',
+  goals: ['Connect with your audience', 'Strengthen your brand identity', 'Reach your growth goals'],
 }
 
 
 // Real reels only (9:16). Each needs slug, title, category (A01–A06), oneLine, thumb (1080×1920); optional client, runtime, video (path to the mp4). At least 3 to show them.
 export const projects = []
-export const work = { heading: 'Selected sequences.', minimum: 3 }
+export const work = { heading: 'Selected', highlight: 'work.', instagram: 'See our Instagram', minimum: 3 }
 
 // The one landscape film (16:9) under the reels, or null. Needs title, category, oneLine, poster (1920×1080); optional client, runtime, video.
 export const film = null
@@ -44,6 +60,7 @@ export const film = null
 export const pages = []
 
 export const about = {
+  label: 'About the studio',
   heading: 'Not just edits.',
   highlight: 'Intent.',
   body: {
@@ -64,8 +81,10 @@ export const about = {
 }
 
 export const services = {
-  heading: 'Six tracks. One story.',
-  label: 'The creative tracks',
+  label: 'Our Services',
+  heading: 'Six services.', // draft
+  highlight: 'One team.', // draft
+  intro: 'From branding and website development to video production, social media management and digital advertising, we bring everything together under one roof.', // client
   cta: 'Discuss This Service',
   // Names and descriptions are the client's own words; deliverables are phrases taken from those descriptions.
   items: [
@@ -81,8 +100,7 @@ export const services = {
 export const why = {
   lead: 'Why choose',
   highlight: '11 Studio Media?',
-  label: 'Why us · 6 reasons',
-  lockup: { word: 'Studio', sub: 'Creative Media' }, // as on the owner's logo sign
+  label: '6 reasons',
   items: [
     'Creative and strategic thinking',
     'Multiple digital services under one roof',
@@ -94,8 +112,11 @@ export const why = {
 }
 
 export const pipeline = {
-  heading: 'Our Creative Process',
-  label: 'Production pipeline',
+  label: 'How we work',
+  heading: 'Our Creative',
+  highlight: 'Process',
+  sub: 'Five steps, every project. You always know what happens next.', // draft
+  cta: 'Start with Discover', // draft
   // The client's own five steps, word for word.
   stages: [
     { n: '01', name: 'Discover', text: 'Understand your business, audience and objectives.' },
@@ -110,13 +131,13 @@ export const pipeline = {
 export const credits = { heading: 'Good work. Better together.', testimonials: [], logos: [] }
 
 export const pricing = {
-  heading: 'Pick your render preset.',
+  heading: 'Plans that',
+  highlight: 'grow with you.',
   sub: 'No hidden fees.',
-  label: 'Render presets',
   plans: [
-    { key: 'Starter', code: 'STARTER.PRESET', price: '₹4,999', note: 'per month · Individual creators', cta: 'Choose Starter' },
-    { key: 'Growth', code: 'GROWTH.PRESET', price: '₹14,999', note: 'per month · Growing brands', cta: 'Choose Growth', featured: true, badge: 'Most popular' },
-    { key: 'Custom', code: 'CUSTOM.PRESET', price: 'Custom', note: 'Custom quote · Established businesses', cta: 'Get a Custom Quote' },
+    { key: 'Starter', price: '₹4,999', note: 'per month · Individual creators', cta: 'Choose Starter' },
+    { key: 'Growth', price: '₹14,999', note: 'per month · Growing brands', cta: 'Choose Growth', featured: true, badge: 'Most popular' },
+    { key: 'Custom', price: 'Custom', note: 'Custom quote · Established businesses', cta: 'Get a Custom Quote' },
   ],
   // One value per plan, in plan order. null = TODO(owner): shown as PENDING in dev, blank in production.
   rows: [
@@ -131,8 +152,9 @@ export const pricing = {
 }
 
 export const faq = {
-  heading: 'Before we roll.',
-  label: 'Director’s notes',
+  label: 'FAQ',
+  heading: 'Questions,',
+  highlight: 'answered.',
   items: [
     { q: 'How do I start a project?', a: 'Tell us about your project through the form below or on WhatsApp. We reply within 24 hours to set up a short discovery call.', status: 'draft' },
     { q: 'How long does production take?', a: null, status: 'pending' },
@@ -145,9 +167,12 @@ export const faq = {
 }
 
 export const contact = {
-  heading: 'Let’s make something',
-  highlight: 'worth watching.',
-  sub: 'Tell us about your project. We reply within 24 hours.',
+  heading: 'Let’s Build Something', // client
+  highlight: 'That Matters.',
+  closing: 'Your brand deserves more than just an online presence. It deserves a strong identity, a clear message and a strategy for growth.', // client
+  tagline: 'Let’s grow your brand together.', // client
+  formTitle: 'Tell us about your project',
+  sub: 'We reply within 24 hours.',
   packages: ['Starter', 'Growth', 'Custom'],
   budgets: ['Under ₹5,000', '₹5,000–15,000', '₹15,000–50,000', '₹50,000+'],
   button: 'Send enquiry',

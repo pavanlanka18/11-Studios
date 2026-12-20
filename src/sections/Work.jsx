@@ -1,9 +1,8 @@
-import { film, pages, projects, services, work } from '../content/site.js'
+import { film, pages, projects, services, studio, work } from '../content/site.js'
 import { SHOW_PENDING } from '../lib/pending.js'
 import DevFlag from '../components/DevFlag.jsx'
 
 const categoryName = (id) => services.items.find((s) => s.id === id)?.name ?? id
-const code = (prefix, i) => `${prefix}${String(i + 1).padStart(2, '0')}`
 
 // "Coming soon" stand-ins, drawn with the same components as real content; shown (also live) until real content exists.
 // Field shapes for real items are documented in content/site.js. No invented names or numbers here.
@@ -37,13 +36,12 @@ function Media({ src, ratio, label, runtime, video, title, big }) {
   )
 }
 
-function Reel({ p, i }) {
+function Reel({ p }) {
   return (
     <article className="reel-card" id={`reel-${p.slug}`}>
       <Media src={p.thumb} ratio="9:16" label="Reel · 9:16" runtime={p.runtime} video={p.video} title={p.title} />
-      <p className="mono reel-meta"><span className="tag">{code('R', i)}</span><span>{p.category}</span></p>
       <h3 className="h3">{p.title}</h3>
-      <p className="mono" style={{ margin: 0 }}>{categoryName(p.category)}</p>
+      <p className="mono faint" style={{ margin: 0 }}>{categoryName(p.category)}</p>
       <p className="muted" style={{ margin: 0 }}>{p.client ? `${p.client} · ` : ''}{p.oneLine}</p>
     </article>
   )
@@ -55,7 +53,7 @@ function Film({ f }) {
       <Media src={f.poster} ratio="16:9" label="Film · 16:9" runtime={f.runtime} video={f.video} title={f.title} big />
       <div className="film-head">
         <h3 className="h3">{f.title}</h3>
-        <span className="mono"><span className="tag">F01</span> · {f.category} · {categoryName(f.category)}</span>
+        <span className="mono faint">{categoryName(f.category)}</span>
       </div>
       <p className="muted" style={{ margin: 0 }}>{f.client ? `${f.client} · ` : ''}{f.oneLine}</p>
     </article>
@@ -131,24 +129,24 @@ function PageCard({ p, i }) {
       </div>
       {reelIndex >= 0 && (
         <a className="page-link" href={reelIndex >= 0 ? `#reel-${p.reel}` : '#work'}>
-          <span className="tag">{code('R', reelIndex >= 0 ? reelIndex : i)}</span> Watch the reel →
+          Watch the reel →
         </a>
       )}
     </article>
   )
 }
 
-function Part({ n, label, pending, children }) {
+function Part({ label, pending, children }) {
   return (
     <div className={pending && SHOW_PENDING ? 'is-pending work-part' : 'work-part'}>
-      <div className="part-label mono"><span className="tag">V2.{n}</span><span>{label}</span></div>
+      <div className="part-label mono">{label}</div>
       {children}
     </div>
   )
 }
 
 // Each part shows its real content once it exists, and "Coming soon" frames until then; dev also flags what's missing.
-export default function Work({ num }) {
+export default function Work() {
   const realReels = projects.length >= work.minimum
   const reels = realReels ? projects : REEL_STUBS
   const f = film ?? FILM_STUB
@@ -157,23 +155,23 @@ export default function Work({ num }) {
   return (
     <section id="work" className="section" aria-labelledby="work-title">
       <div className="wrap">
-        <div className="head ruled">
-          <h2 id="work-title" className="h2">{work.heading}</h2>
-          <span className="mono"><span className="tag">{num} / V2</span> · Reels · Film · Pages</span>
+        <div className="head">
+          <h2 id="work-title" className="h2">{work.heading} <span className="serif">{work.highlight}</span></h2>
+          <a href={studio.socials.items[0].href} target="_blank" rel="noopener noreferrer" className="btn btn-line">{work.instagram} →</a>
         </div>
 
         {reels.length > 0 && (
-          <Part n={1} label="Reels · 9:16" pending={!realReels}>
+          <Part label="Reels" pending={!realReels}>
             {/* Focusable so keyboard users can scroll the row with arrow keys on narrow screens. */}
             <div className="reel-row" tabIndex={0} role="region" aria-label="Reels">
-              {reels.map((p, i) => <Reel key={p.slug} p={p} i={i} />)}
+              {reels.map((p) => <Reel key={p.slug} p={p} />)}
             </div>
             {!realReels && <DevFlag item={{ status: 'pending' }}>Pending · 3+ real reels</DevFlag>}
           </Part>
         )}
 
         {f && (
-          <Part n={2} label="Film · 16:9" pending={!film}>
+          <Part label="Film" pending={!film}>
             <Film f={f} />
             {!film && <DevFlag item={{ status: 'pending' }}>Pending · one real film</DevFlag>}
           </Part>
@@ -181,9 +179,9 @@ export default function Work({ num }) {
       </div>
 
       {cards.length > 0 && (
-        <div className="pages-band dk">
+        <div className="pages-band">
           <div className="wrap">
-            <Part n={3} label="Pages we manage" pending={!pages.length}>
+            <Part label="Pages we manage" pending={!pages.length}>
               <div className="page-grid">
                 {cards.map((p, i) => <PageCard key={p.handle + i} p={p} i={i} />)}
               </div>
