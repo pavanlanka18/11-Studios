@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { hero, services } from '../content/site.js'
-import { isVisible, pendingClass } from '../lib/pending.js'
 
 const Headline = () => <>{hero.lead} <span className="serif">{hero.highlight}</span> {hero.tail}</>
 
@@ -56,10 +55,6 @@ export default function Opening() {
               <div className="ctas">
                 <a href="#services" className="btn btn-light">{hero.primaryCta}</a>
                 <a href="#contact" className="btn btn-line">{hero.secondaryCta}</a>
-                {isVisible(hero.showreelCta) && (
-                  // shortcut: no video overlay yet; build one when showreel.mp4 arrives.
-                  <button type="button" className={`btn btn-line ${pendingClass(hero.showreelCta)}`}>{hero.showreelCta.label}</button>
-                )}
               </div>
             </div>
           </div>

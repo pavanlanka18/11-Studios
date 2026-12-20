@@ -18,7 +18,7 @@ function Brand({ onClick }) {
   return (
     <a href="#top" className="brand" aria-label="11 Studio Media, back to top" onClick={onClick}>
       <img src="/brand/eleven-mark-120.webp" alt="" width="92" height="120" />
-      <span className="wordmark" aria-hidden="true">11 Studio Media</span>
+      <span className="wordmark" aria-hidden="true">Studio Media</span>
     </a>
   )
 }

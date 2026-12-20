@@ -29,7 +29,6 @@ export const hero = {
   intro: 'We help businesses build powerful brands and grow their digital presence through creative content, strategic marketing and innovative digital solutions.', // client
   primaryCta: 'Explore Our Services',
   secondaryCta: 'Let’s Work Together',
-  showreelCta: { label: 'Watch Showreel', status: 'pending' },
   meta: ['Visakhapatnam, India', 'Est. 2025', '6 services · one team'],
   hint: 'Move your cursor over the headline',
   tape: ['Impossible to ignore', 'Creative Ideas', 'Digital Experiences', 'Brand Growth'],
@@ -57,8 +56,6 @@ export const projects = [
 ]
 export const work = { heading: 'Selected', highlight: 'work.', instagram: 'See our Instagram', minimum: 3 }
 
-// The one landscape film (16:9) under the reels, or null. Needs title, category, oneLine, poster (1920×1080); optional client, runtime, video.
-export const film = null
 
 // Social pages we manage, shown as result cards (Work section and the Social Media Management pop-up).
 // Each needs handle, platform ('instagram' | 'youtube'), href (the profile); name, followers and photo (square, in
@@ -98,9 +95,8 @@ export const services = {
   highlight: 'One team.', // draft
   intro: 'From branding and website development to video production, social media management and digital advertising, we bring everything together under one roof.', // client
   cta: 'Discuss This Service',
-  // Pop-up buttons on two service cards. Draft wording.
+  // Pop-up button on the Social Media Management card. Draft wording.
   showcase: {
-    A03: { button: 'Watch our reels', title: 'Our reels' },
     A04: { button: 'See pages we manage', title: 'Pages we manage' },
   },
   // Names and descriptions are the client's own words; deliverables are phrases taken from those descriptions.

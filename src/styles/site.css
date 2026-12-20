@@ -324,21 +324,14 @@ html[data-motion='on'] .why-list li { transition: background-color 0.25s, color 
 .media { position: relative; border-radius: 22px; overflow: hidden; }
 .media img, .media .slot, .media video { display: block; width: 100%; object-fit: cover; }
 .reel-card .media video { aspect-ratio: 9 / 16; background: #000; }
-.film .media video { aspect-ratio: 16 / 9; background: #000; }
 button.play-sq { border: 0; padding: 0; cursor: pointer; }
 .play-sq.is-hidden { opacity: 0; }
 .play-sq.is-hidden:focus-visible { opacity: 1; }
 .media video { cursor: pointer; }
 .slot { background: var(--card-dk); border: 1px solid var(--line); border-radius: 22px; color: var(--faint); display: flex; align-items: flex-end; padding: 16px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
 .reel-card .media img, .reel-card .media .slot { aspect-ratio: 9 / 16; }
-.film .media img, .film .media .slot { aspect-ratio: 16 / 9; }
 .chip { position: absolute; top: 14px; left: 14px; background: var(--ink); color: var(--text); font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; }
 .play-sq { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: var(--hi); color: var(--ink); display: flex; align-items: center; justify-content: center; }
-.play-sq.big { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
-.film { display: flex; flex-direction: column; gap: 12px; }
-.film-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
-.film .h3 { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); }
-.pages-band { padding-bottom: var(--gap-section); }
 .page-grid { padding: clamp(14px, 2vw, 24px); border-radius: var(--radius); background: var(--paper); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
 .page-card { min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: 22px; border-radius: 20px; background: #FFFFFF; color: var(--pp-text); border: 2px solid #FFFFFF; }
 .page-card.featured { border-color: var(--hi); }

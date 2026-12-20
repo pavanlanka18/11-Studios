@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { services } from '../content/site.js'
-import { PageGrid, ReelRow } from './Work.jsx'
+import { PageGrid } from './Work.jsx'
 
 const LOGO = '/brand/eleven-mark-120.webp'
 
@@ -50,7 +50,7 @@ const ART = {
   ),
 }
 
-const SHOWCASE = { A03: { C: ReelRow, icon: 'M8 5v14l11-7z' }, A04: { C: PageGrid, icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' } }
+const SHOWCASE = { A04: { C: PageGrid, icon: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' } }
 
 // Button + native modal dialog (focus trap, Esc to close, focus returns to the button). Content mounts only while open.
 function Showcase({ id, dark }) {

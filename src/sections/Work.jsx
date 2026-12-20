@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { film, pages, projects, services, studio, work } from '../content/site.js'
+import { pages, projects, services, studio, work } from '../content/site.js'
 import { SHOW_PENDING } from '../lib/pending.js'
 import DevFlag from '../components/DevFlag.jsx'
 
@@ -10,7 +10,6 @@ const categoryName = (id) => services.items.find((s) => s.id === id)?.name ?? id
 const REEL_STUBS = ['A03', 'A04', 'A02', 'A06'].map((category, i) => ({
   slug: `stub-${i}`, title: 'Coming soon', category, oneLine: 'New reel on the way.',
 }))
-const FILM_STUB = { title: 'Coming soon', category: 'A03', oneLine: 'Our featured film is on the way.' }
 const PAGE_STUBS = ['instagram', 'youtube', 'instagram'].map((platform) => ({
   handle: 'Coming soon', platform, followers: '—', growth: 0, growthText: '—', stats: { views: '—', engagement: '—', followers: '—' },
   services: [], idea: 'Results from the pages we manage will appear here, shared with our clients’ permission.',
@@ -35,11 +34,11 @@ function start(v) {
 
 // Hover plays with sound from where it last paused; leaving or hovering another reel pauses it. Click or tap toggles.
 // The play button hides while playing (it stays focusable as the pause control). A stub shows the button only.
-function Media({ src, ratio, label, runtime, video, title, big }) {
+function Media({ src, ratio, label, runtime, video, title }) {
   const ref = useRef(null)
   const [playing, setPlaying] = useState(false)
-  const cls = `play-sq${big ? ' big' : ''}`
-  const icon = <PlayIcon size={big ? 26 : 22} />
+  const cls = 'play-sq'
+  const icon = <PlayIcon size={22} />
 
   if (!video) {
     return (
@@ -75,19 +74,6 @@ function Reel({ p }) {
       <h3 className="h3">{p.title}</h3>
       <p className="mono faint" style={{ margin: 0 }}>{categoryName(p.category)}</p>
       <p className="muted" style={{ margin: 0 }}>{p.client ? `${p.client} · ` : ''}{p.oneLine}</p>
-    </article>
-  )
-}
-
-function Film({ f }) {
-  return (
-    <article className="film">
-      <Media src={f.poster} ratio="16:9" label="Film · 16:9" runtime={f.runtime} video={f.video} title={f.title} big />
-      <div className="film-head">
-        <h3 className="h3">{f.title}</h3>
-        <span className="mono faint">{categoryName(f.category)}</span>
-      </div>
-      <p className="muted" style={{ margin: 0 }}>{f.client ? `${f.client} · ` : ''}{f.oneLine}</p>
     </article>
   )
 }
@@ -213,10 +199,8 @@ export function PageGrid() {
   )
 }
 
-// Each part shows its real content once it exists, and "Coming soon" frames until then; dev also flags what's missing.
+// Reels show real content once it exists, and "Coming soon" frames until then. Pages live only in the Social pop-up.
 export default function Work() {
-  const f = film ?? FILM_STUB
-
   return (
     <section id="work" className="section" aria-labelledby="work-title">
       <div className="wrap">
@@ -228,21 +212,6 @@ export default function Work() {
         <Part label="Reels" pending={projects.length < work.minimum}>
           <ReelRow />
         </Part>
-
-        {f && (
-          <Part label="Film" pending={!film}>
-            <Film f={f} />
-            {!film && <DevFlag item={{ status: 'pending' }}>Pending · one real film</DevFlag>}
-          </Part>
-        )}
-      </div>
-
-      <div className="pages-band">
-        <div className="wrap">
-          <Part label="Pages we manage" pending={!pages.length}>
-            <PageGrid />
-          </Part>
-        </div>
       </div>
     </section>
   )
