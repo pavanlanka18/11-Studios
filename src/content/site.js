@@ -54,10 +54,16 @@ export const work = { heading: 'Selected', highlight: 'work.', instagram: 'See o
 // The one landscape film (16:9) under the reels, or null. Needs title, category, oneLine, poster (1920×1080); optional client, runtime, video.
 export const film = null
 
-// Social pages we manage, shown as result cards. Real numbers only, with the client's permission. Each needs:
-// handle, platform ('instagram' | 'youtube'), audience ('412K followers'), growth (number, shown as %),
-// stats: { views, engagement, followers }, services: ['…'], idea; optional photo (square), reel (a reel's slug).
-export const pages = []
+// Social pages we manage, shown as result cards (Work section and the Social Media Management pop-up).
+// Each needs handle, platform ('instagram' | 'youtube'), href (the profile); name, followers and photo (square, in
+// public/pages) come from the public profile. Add the rest when the owner supplies it, real numbers only, with the
+// client's permission: growth (number, shown as %), stats: { views, engagement, followers }, services: ['…'], idea, reel.
+// Follower counts as shown on Instagram on 20 Dec 2026: update them now and then.
+export const pages = [
+  { handle: '@nidhisfoodandtravel', name: 'Nidhi’s Food And Travel', platform: 'instagram', followers: '105K', photo: '/pages/nidhisfoodandtravel.webp', href: 'https://www.instagram.com/nidhisfoodandtravel/' },
+  { handle: '@we_society.official', name: 'Woman Entrepreneur Society', platform: 'instagram', followers: '11K', photo: '/pages/we_society.official.webp', href: 'https://www.instagram.com/we_society.official/' },
+  { handle: '@ukorthovizag', name: 'Abdul D Khan', platform: 'instagram', followers: '2,406', photo: '/pages/ukorthovizag.webp', href: 'https://www.instagram.com/ukorthovizag/' },
+]
 
 export const about = {
   label: 'About the studio',
@@ -86,6 +92,11 @@ export const services = {
   highlight: 'One team.', // draft
   intro: 'From branding and website development to video production, social media management and digital advertising, we bring everything together under one roof.', // client
   cta: 'Discuss This Service',
+  // Pop-up buttons on two service cards. Draft wording.
+  showcase: {
+    A03: { button: 'Watch our reels', title: 'Our reels' },
+    A04: { button: 'See pages we manage', title: 'Pages we manage' },
+  },
   // Names and descriptions are the client's own words; deliverables are phrases taken from those descriptions.
   items: [
     { id: 'A01', name: 'Digital Marketing', desc: 'Strategic digital marketing solutions that help businesses improve their online visibility and reach potential customers.', deliverables: [] },

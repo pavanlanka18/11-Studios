@@ -11,7 +11,7 @@ const REEL_STUBS = ['A03', 'A04', 'A02', 'A06'].map((category, i) => ({
 }))
 const FILM_STUB = { title: 'Coming soon', category: 'A03', oneLine: 'Our featured film is on the way.' }
 const PAGE_STUBS = ['instagram', 'youtube', 'instagram'].map((platform) => ({
-  handle: 'Coming soon', platform, audience: '—', growth: 0, growthText: '—', stats: { views: '—', engagement: '—', followers: '—' },
+  handle: 'Coming soon', platform, followers: '—', growth: 0, growthText: '—', stats: { views: '—', engagement: '—', followers: '—' },
   services: [], idea: 'Results from the pages we manage will appear here, shared with our clients’ permission.',
 }))
 
@@ -82,56 +82,67 @@ function PlatformIcon({ platform, id }) {
   )
 }
 
-const RING = 2 * Math.PI * 27
+const RING = 2 * Math.PI * 28
+const CHECK = <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 
+// Client result card, after the design board's "Results" card: photo, handle, followers, growth ring, stats, what we did, the idea.
+// Parts without data are left out.
 function PageCard({ p, i }) {
   const reelIndex = projects.findIndex((r) => r.slug === p.reel)
+  const yt = p.platform === 'youtube'
   return (
     <article className={`page-card${i === 0 ? ' featured' : ''}`}>
       <div className="page-top">
-        {p.photo ? <img className="avatar" src={p.photo} alt="" width="56" height="56" loading="lazy" /> : <div className="avatar slot" aria-hidden="true" />}
+        {p.photo
+          ? <img className="avatar" src={p.photo} alt="" width="56" height="56" loading="lazy" />
+          : <div className="avatar empty" aria-hidden="true" />}
         <div className="page-who">
-          <span className="page-handle">{p.handle}</span>
-          <span className="page-platform"><PlatformIcon platform={p.platform} id={`ig-icon-${i}`} />{p.platform === 'youtube' ? 'YouTube' : 'Instagram'}</span>
-          <strong>{p.audience}</strong>
+          {p.href
+            ? <a className="page-handle" href={p.href} target="_blank" rel="noopener noreferrer">{p.handle}</a>
+            : <span className="page-handle">{p.handle}</span>}
+          {p.name && <span className="page-name">{p.name}</span>}
+          <span className="page-platform">
+            <PlatformIcon platform={p.platform} id={`ig-icon-${i}`} />{yt ? 'YouTube' : 'Instagram'}
+            {p.followers && <> · <strong>{p.followers}</strong> {yt ? 'subscribers' : 'followers'}</>}
+          </span>
         </div>
-        <div className="ring">
-          <div className="ring-dial">
-            <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-              <defs><IgGradient id={`ig-ring-${i}`} /></defs>
-              <circle cx="32" cy="32" r="27" fill="none" stroke="var(--dk-line)" strokeWidth="6" />
-              <circle cx="32" cy="32" r="27" fill="none" stroke={`url(#ig-ring-${i})`} strokeWidth="6" strokeLinecap="round"
-                strokeDasharray={`${(RING * Math.min(p.growth, 100)) / 100} ${RING}`} transform="rotate(-90 32 32)" />
-            </svg>
-            <span>{p.growthText ?? p.growth}</span>
+        {p.growth != null && (
+          <div className="ring">
+            <div className="ring-dial">
+              <svg width="66" height="66" viewBox="0 0 66 66" aria-hidden="true">
+                <defs><IgGradient id={`ig-ring-${i}`} /></defs>
+                <circle cx="33" cy="33" r="28" fill="none" stroke="#ECEAF3" strokeWidth="7" />
+                <circle cx="33" cy="33" r="28" fill="none" stroke={`url(#ig-ring-${i})`} strokeWidth="7" strokeLinecap="round"
+                  strokeDasharray={`${(RING * Math.min(p.growth, 100)) / 100} ${RING}`} transform="rotate(-90 33 33)" />
+              </svg>
+              <span>{p.growthText ?? p.growth}</span>
+            </div>
+            <span className="ring-label">Growth %</span>
           </div>
-          <span className="ring-label">Growth %</span>
-        </div>
+        )}
       </div>
-      <dl className="page-stats">
-        <div><dt>Views</dt><dd>{p.stats.views}</dd></div>
-        <div><dt>Engagement rate</dt><dd>{p.stats.engagement}</dd></div>
-        <div><dt>Follower growth</dt><dd>{p.stats.followers}</dd></div>
-      </dl>
-      {p.services.length > 0 && (
-        <div className="page-box">
-          <p className="mono">What we did</p>
-          <ul>
-            {p.services.map((s, k) => (
-              <li key={k}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{s}</li>
-            ))}
-          </ul>
+      {p.stats && (
+        <dl className="page-stats">
+          <div><dt>Views</dt><dd>{p.stats.views}</dd></div>
+          <div><dt>Engagement rate</dt><dd>{p.stats.engagement}</dd></div>
+          <div><dt>Follower growth</dt><dd>{p.stats.followers}</dd></div>
+        </dl>
+      )}
+      {p.services?.length > 0 && (
+        <div className="page-box did">
+          <p>What we did</p>
+          <ul>{p.services.map((s, k) => <li key={k}><span className="tick">{CHECK}</span>{s}</li>)}</ul>
         </div>
       )}
-      <div className="page-box idea">
-        <p className="mono">The idea</p>
-        <p>{p.idea}</p>
-      </div>
-      {reelIndex >= 0 && (
-        <a className="page-link" href={reelIndex >= 0 ? `#reel-${p.reel}` : '#work'}>
-          Watch the reel →
-        </a>
+      {p.idea && (
+        <div className="page-box idea">
+          <p>The idea</p>
+          <p>{p.idea}</p>
+        </div>
       )}
+      {!p.stats && <DevFlag item={{ status: 'pending' }}>Pending · growth, stats, what we did</DevFlag>}
+      {p.href && <a className="page-link" href={p.href} target="_blank" rel="noopener noreferrer">View on Instagram →</a>}
+      {reelIndex >= 0 && <a className="page-link" href={`#reel-${p.reel}`}>Watch the reel →</a>}
     </article>
   )
 }
@@ -145,12 +156,34 @@ function Part({ label, pending, children }) {
   )
 }
 
+// Reels row and pages grid are also shown in the service pop-ups (Services.jsx).
+export function ReelRow() {
+  const real = projects.length >= work.minimum
+  return (
+    <>
+      {/* Focusable so keyboard users can scroll the row with arrow keys on narrow screens. */}
+      <div className="reel-row" tabIndex={0} role="region" aria-label="Reels">
+        {(real ? projects : REEL_STUBS).map((p) => <Reel key={p.slug} p={p} />)}
+      </div>
+      {!real && <DevFlag item={{ status: 'pending' }}>Pending · 3+ real reels</DevFlag>}
+    </>
+  )
+}
+
+export function PageGrid() {
+  return (
+    <>
+      <div className="page-grid">
+        {(pages.length ? pages : PAGE_STUBS).map((p, i) => <PageCard key={p.handle + i} p={p} i={i} />)}
+      </div>
+      {!pages.length && <DevFlag item={{ status: 'pending' }}>Pending · real results, with client permission</DevFlag>}
+    </>
+  )
+}
+
 // Each part shows its real content once it exists, and "Coming soon" frames until then; dev also flags what's missing.
 export default function Work() {
-  const realReels = projects.length >= work.minimum
-  const reels = realReels ? projects : REEL_STUBS
   const f = film ?? FILM_STUB
-  const cards = pages.length ? pages : PAGE_STUBS
 
   return (
     <section id="work" className="section" aria-labelledby="work-title">
@@ -160,15 +193,9 @@ export default function Work() {
           <a href={studio.socials.items[0].href} target="_blank" rel="noopener noreferrer" className="btn btn-line">{work.instagram} →</a>
         </div>
 
-        {reels.length > 0 && (
-          <Part label="Reels" pending={!realReels}>
-            {/* Focusable so keyboard users can scroll the row with arrow keys on narrow screens. */}
-            <div className="reel-row" tabIndex={0} role="region" aria-label="Reels">
-              {reels.map((p) => <Reel key={p.slug} p={p} />)}
-            </div>
-            {!realReels && <DevFlag item={{ status: 'pending' }}>Pending · 3+ real reels</DevFlag>}
-          </Part>
-        )}
+        <Part label="Reels" pending={projects.length < work.minimum}>
+          <ReelRow />
+        </Part>
 
         {f && (
           <Part label="Film" pending={!film}>
@@ -178,18 +205,13 @@ export default function Work() {
         )}
       </div>
 
-      {cards.length > 0 && (
-        <div className="pages-band">
-          <div className="wrap">
-            <Part label="Pages we manage" pending={!pages.length}>
-              <div className="page-grid">
-                {cards.map((p, i) => <PageCard key={p.handle + i} p={p} i={i} />)}
-              </div>
-              {!pages.length && <DevFlag item={{ status: 'pending' }}>Pending · real results, with client permission</DevFlag>}
-            </Part>
-          </div>
+      <div className="pages-band">
+        <div className="wrap">
+          <Part label="Pages we manage" pending={!pages.length}>
+            <PageGrid />
+          </Part>
         </div>
-      )}
+      </div>
     </section>
   )
 }
