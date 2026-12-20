@@ -6,7 +6,7 @@ export default function WhatWeDo() {
     <section id="what-we-do" className="wrap section" aria-labelledby="wwd-title">
       <span className="mono muted">{w.label}</span>
       <h2 id="wwd-title" className="statement">
-        {w.lead} <span className="serif hi">{w.highlight}</span> <span className="dim">{w.body}</span>
+        {w.lead} <span className="serif hi">{w.highlight}</span> <span className="dim">{w.body.split(' ').map((word, i) => <Fragment key={i}>{i > 0 && ' '}<span className="word">{word}</span></Fragment>)}</span>
       </h2>
       <p className="equation" aria-label={`${w.ingredients.join(' plus ')} equals ${w.result}`}>
         {w.ingredients.map((t, i) => (
