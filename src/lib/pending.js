@@ -1,5 +1,6 @@
-// Dev builds show draft and pending content (outlined) so the owner sees what's missing; production shows only 'ready'.
-export const SHOW_PENDING = import.meta.env?.DEV ?? false
+// Draft and pending content (with its 'Draft'/'Pending' labels) shows everywhere, live site included, so the
+// deployment matches local, as the owner asked on 20 Dec 2026. Set to import.meta.env.DEV to hide it from visitors again.
+export const SHOW_PENDING = true
 
 export const isReady = (item) => item?.status === 'ready'
 export const isVisible = (item) => isReady(item) || SHOW_PENDING
