@@ -173,10 +173,10 @@ export const faq = {
   heading: 'Questions,',
   highlight: 'answered.',
   items: [
-    { q: 'How do I start a project?', a: 'Tell us about your project through the form below or on WhatsApp. We reply within 24 hours to set up a short discovery call.', status: 'draft' },
+    { q: 'How do I start a project?', a: 'Tell us about your project through the form below, or call us on +91 88863 11223. We reply within 24 hours to set up a short discovery call.', status: 'ready' },
     { q: 'How long does production take?', a: null, status: 'pending' },
     { q: 'Are revisions included?', a: null, status: 'pending' },
-    { q: 'Can I request a custom package?', a: 'Yes. Choose “Get a Custom Quote” and tell us what you need, and we’ll put together a plan and price for you.', status: 'draft' },
+    { q: 'Can I request a custom package?', a: 'Yes. Choose “Get a Custom Quote” and tell us what you need, and we’ll put together a plan and price for you.', status: 'ready' },
     { q: 'What services does 11 Studio Media provide?', a: 'Digital marketing, branding and graphic design, video production and motion graphics, social media management, website design and development, and advertising and performance marketing.', status: 'ready' },
     { q: 'What happens after project delivery?', a: null, status: 'pending' },
     { q: 'How does the payment process work?', a: null, status: 'pending' },
