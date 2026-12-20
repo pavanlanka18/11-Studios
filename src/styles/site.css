@@ -114,7 +114,7 @@ html[data-motion='on'] .btn:hover { transform: translateY(-2px); }
 @media (max-width: 1050px) {
   .nav-links { display: none; }
   .menu-btn { display: inline-flex; }
-  .nav-bar .motion-btn { margin-left: auto; }
+  .menu-btn { margin-left: auto; }
 }
 @media (max-width: 560px) { .nav-cta, .nav-bar .wordmark { display: none; } }
 .mobile-menu { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: none; padding: 0; background: var(--ink); color: var(--text); }
