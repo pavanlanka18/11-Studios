@@ -89,15 +89,14 @@ html[data-motion='on'] .btn:hover { transform: translateY(-2px); }
 .icon-btn:hover { border-color: var(--text); }
 
 /* Dev-only markers for content that is not approved or not supplied yet */
-.is-pending, .is-draft { outline: 1px dashed var(--faint); outline-offset: 8px; position: relative; }
-.pp .is-pending, .pp .is-draft { outline-color: var(--pp-muted); }
+.is-pending, .is-draft { position: relative; }
 .dev-flag {
   display: inline-block; align-self: flex-start; margin: 8px 0 0; padding: 3px 8px; border-radius: 6px;
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; background: var(--text); color: var(--ink);
 }
 .pp .dev-flag { background: var(--ink); color: var(--paper); }
 .is-draft > .dev-flag { background: transparent; color: inherit; border: 1px solid currentColor; }
-.chip-pending { font-family: var(--mono); font-size: 12px; border: 1px dashed currentColor; border-radius: 6px; padding: 2px 6px; opacity: 0.7; }
+.chip-pending { font-family: var(--mono); font-size: 12px; border-radius: 6px; padding: 2px 6px; opacity: 0.7; }
 
 /* Nav */
 .nav { position: sticky; top: 0; z-index: 20; background: rgba(11, 11, 11, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
@@ -313,7 +312,7 @@ html[data-motion='on'] .why-list li { transition: background-color 0.25s, color 
 .reel-card .h3 { font-size: 19px; letter-spacing: -0.02em; }
 .media { position: relative; border-radius: 22px; overflow: hidden; }
 .media img, .media .slot { width: 100%; object-fit: cover; }
-.slot { background: var(--card-dk); border: 1px dashed var(--line-2); border-radius: 22px; color: var(--faint); display: flex; align-items: flex-end; padding: 16px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.slot { background: var(--card-dk); border: 1px solid var(--line); border-radius: 22px; color: var(--faint); display: flex; align-items: flex-end; padding: 16px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
 .reel-card .media img, .reel-card .media .slot { aspect-ratio: 9 / 16; }
 .film .media img, .film .media .slot { aspect-ratio: 16 / 9; }
 .chip { position: absolute; top: 14px; left: 14px; background: var(--ink); color: var(--text); font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; }
@@ -399,7 +398,6 @@ html[data-motion='on'] .why-list li { transition: background-color 0.25s, color 
 .faq-head { display: flex; flex-direction: column; gap: 18px; }
 .faq-list { border-top: 1px solid var(--pp-line); }
 .faq-list details { border-bottom: 1px solid var(--pp-line); }
-.faq-list details.is-pending, .faq-list details.is-draft { outline-offset: 2px; }
 .faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
 .faq-list summary::-webkit-details-marker { display: none; }
 .plus { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--hi); display: flex; align-items: center; justify-content: center; }
@@ -457,5 +455,4 @@ html[data-motion='on'] .socials a { transition: background-color 0.2s, color 0.2
 .footer-nav a:hover { color: var(--hi); }
 .footer-line { color: var(--body); padding-bottom: 40px; }
 .footer-bottom { padding-block: 20px 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; color: var(--faint); }
-.footer-bottom .is-pending { padding: 2px 10px; border-radius: 999px; outline-offset: 2px; }
 @media (max-width: 560px) { .footer-brand img { height: 84px; } .footer-brand p { font-size: 26px; } }
