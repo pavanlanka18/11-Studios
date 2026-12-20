@@ -48,7 +48,13 @@ export const whatWeDo = {
 
 
 // Real reels only (9:16). Each needs slug, title, category (A01–A06), oneLine, thumb (1080×1920); optional client, runtime, video (path to the mp4). At least 3 to show them.
-export const projects = []
+// Titles, categories and lines are drafts taken from each reel's caption and on-screen text; clients as seen in the video.
+export const projects = [
+  { slug: 'menstrual-health', title: 'Don’t ignore your menstrual health', category: 'A04', client: 'Dr. Ramarao Speciality Hospital', oneLine: 'A gynaecologist explains the warning signs, in a health-awareness reel.', thumb: '/videos/reel-1.webp', video: '/videos/reel-1.mp4', runtime: '0:36' },
+  { slug: 'hair-restoration', title: 'The science behind hair restoration', category: 'A03', oneLine: 'A surgeon walks through hair transplantation, step by step.', thumb: '/videos/reel-2.webp', video: '/videos/reel-2.mp4', runtime: '0:44' },
+  { slug: 'novotel-staycation', title: 'A beach-view staycation in Vizag', category: 'A06', client: 'Novotel Visakhapatnam', oneLine: 'A sea-view room tour promoting a limited-time offer.', thumb: '/videos/reel-3.webp', video: '/videos/reel-3.mp4', runtime: '1:01' },
+  { slug: 'silver-jewellery', title: 'Episode 5: Silver jewellery', category: 'A03', oneLine: 'Buy value versus resale value, explained simply.', thumb: '/videos/reel-4.webp', video: '/videos/reel-4.mp4', runtime: '1:21' },
+]
 export const work = { heading: 'Selected', highlight: 'work.', instagram: 'See our Instagram', minimum: 3 }
 
 // The one landscape film (16:9) under the reels, or null. Needs title, category, oneLine, poster (1920×1080); optional client, runtime, video.

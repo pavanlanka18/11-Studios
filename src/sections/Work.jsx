@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import { film, pages, projects, services, studio, work } from '../content/site.js'
 import { SHOW_PENDING } from '../lib/pending.js'
 import DevFlag from '../components/DevFlag.jsx'
@@ -17,21 +18,52 @@ const PAGE_STUBS = ['instagram', 'youtube', 'instagram'].map((platform) => ({
 
 const PlayIcon = ({ size }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
 
-// Opens the mp4 in the browser's own player until the in-page player is built; a stub shows the square only.
-function Play({ video, label, big }) {
-  const cls = `play-sq${big ? ' big' : ''}`
-  if (!video) return <span className={cls} aria-hidden="true"><PlayIcon size={big ? 26 : 22} /></span>
-  return <a className={cls} href={video} target="_blank" rel="noopener" aria-label={label}><PlayIcon size={big ? 26 : 22} /></a>
+// Only one video plays at a time: any video starting pauses the others.
+document.addEventListener('play', (e) => document.querySelectorAll('video').forEach((v) => v !== e.target && v.pause()), true)
+
+// Browsers allow sound only once the visitor has clicked, tapped or pressed a key on the page. Until then a hover
+// plays muted, and the first click or tap anywhere turns the sound on for the video that is playing.
+// A click on the reel itself is handled by its own toggle (first click there unmutes instead of pausing).
+const unmutePlaying = (e) => !e.target.closest?.('.media') && document.querySelectorAll('video').forEach((v) => { if (!v.paused) v.muted = false })
+document.addEventListener('pointerdown', unmutePlaying, true)
+document.addEventListener('keydown', unmutePlaying, true)
+
+function start(v) {
+  v.muted = false
+  v.play().catch(() => { v.muted = true; v.play().catch(() => {}) })
 }
 
+// Hover plays with sound from where it last paused; leaving or hovering another reel pauses it. Click or tap toggles.
+// The play button hides while playing (it stays focusable as the pause control). A stub shows the button only.
 function Media({ src, ratio, label, runtime, video, title, big }) {
+  const ref = useRef(null)
+  const [playing, setPlaying] = useState(false)
+  const cls = `play-sq${big ? ' big' : ''}`
+  const icon = <PlayIcon size={big ? 26 : 22} />
+
+  if (!video) {
+    return (
+      <div className="media">
+        {src
+          ? <img src={src} alt="" width={ratio === '9:16' ? 1080 : 1920} height={ratio === '9:16' ? 1920 : 1080} loading="lazy" decoding="async" />
+          : <div className="slot">{label}</div>}
+        {runtime && <span className="chip">{runtime}</span>}
+        <span className={cls} aria-hidden="true">{icon}</span>
+      </div>
+    )
+  }
+
+  const toggle = () => { const v = ref.current; if (v.paused) start(v); else if (v.muted) v.muted = false; else v.pause() }
+  const hover = (on) => {
+    if (document.documentElement.dataset.motion !== 'on') return
+    if (on) start(ref.current); else ref.current.pause()
+  }
   return (
-    <div className="media">
-      {src
-        ? <img src={src} alt="" width={ratio === '9:16' ? 1080 : 1920} height={ratio === '9:16' ? 1920 : 1080} loading="lazy" decoding="async" />
-        : <div className="slot">{label}</div>}
-      {runtime && <span className="chip">{runtime}</span>}
-      <Play video={video} label={`Play ${title}`} big={big} />
+    <div className="media" onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)}>
+      <video ref={ref} src={video} poster={src} playsInline loop preload="metadata" aria-label={title}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onClick={toggle} />
+      {!playing && runtime && <span className="chip">{runtime}</span>}
+      <button type="button" className={`${cls}${playing ? ' is-hidden' : ''}`} aria-label={`${playing ? 'Pause' : 'Play'} ${title}`} onClick={toggle}>{icon}</button>
     </div>
   )
 }
