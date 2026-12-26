@@ -14,11 +14,11 @@ import Footer from './sections/Footer.jsx'
 
 // Sections without ready content are dropped (with their nav link).
 const SECTIONS = [
-  { id: 'about', C: About, show: true },
+  { id: 'about', C: About, show: true, nav: 'About' },
   { id: 'what-we-do', C: WhatWeDo, show: true },
   { id: 'services', C: Services, show: true, nav: 'Services' },
-  { id: 'process', C: Pipeline, show: true, nav: 'Process' },
-  { id: 'work', C: Work, show: true },
+  { id: 'process', C: Pipeline, show: true },
+  { id: 'work', C: Work, show: true, nav: 'Work' },
   { id: 'industries', C: Industries, show: true },
   { id: 'pricing', C: Pricing, show: true, nav: 'Pricing' },
   { id: 'faq', C: Faq, show: true, nav: 'FAQ' },
