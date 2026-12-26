@@ -167,16 +167,20 @@ export const pricing = {
 
 export const faq = {
   label: 'FAQ',
-  heading: 'Questions,',
-  highlight: 'answered.',
+  heading: 'Frequently Asked',
+  highlight: 'Questions.',
+  sub: 'Everything you need to know about our services, process and how we help your business grow.',
+  cta: { title: 'Still have questions? Let’s connect.', button: 'Let’s Talk on WhatsApp', href: 'https://wa.me/918886311223' },
   items: [
-    { q: 'How do I start a project?', a: 'Tell us about your project through the form below, or call us on +91 88863 11223. We reply within 24 hours to set up a short discovery call.', status: 'ready' },
-    { q: 'How long does production take?', a: null, status: 'pending' },
-    { q: 'Are revisions included?', a: null, status: 'pending' },
-    { q: 'Can I request a custom package?', a: 'Yes. Send us an enquiry through the form below, tell us what you need, and we’ll put together a plan and price for you.', status: 'ready' },
-    { q: 'What services does 11 Studio Media provide?', a: 'Digital marketing, branding and graphic design, video production and motion graphics, social media management, website design and development, and advertising and performance marketing.', status: 'ready' },
-    { q: 'What happens after project delivery?', a: null, status: 'pending' },
-    { q: 'How does the payment process work?', a: null, status: 'pending' },
+    { q: 'What services does 11 Studio Media offer?', a: 'We offer digital marketing, social media management, branding and graphic design, video production and motion graphics, website design and development, and advertising and performance marketing.' },
+    { q: 'How can digital marketing help my business grow?', a: 'Our digital marketing strategies are designed to increase brand visibility, reach your target audience, improve engagement and generate quality business enquiries.' },
+    { q: 'How much do your services cost?', a: 'Our monthly social media management packages start at ₹7,999. Pricing for other services depends on your business requirements, project scope and objectives.' },
+    { q: 'Do you offer customized marketing packages?', a: 'Yes. We create customized packages based on your business goals, industry, target audience and budget.' },
+    { q: 'How long does it take to see marketing results?', a: 'Results vary depending on your industry, competition, budget and marketing strategy. Paid advertising can generate earlier enquiries, while organic growth typically requires consistent effort over several months.' },
+    { q: 'Do you manage Instagram and Facebook accounts?', a: 'Yes. Our social media management services include content planning, graphic design, reels, caption writing, scheduling and performance reporting, depending on your selected package.' },
+    { q: 'Is the advertising budget included in your packages?', a: 'Advertising spend is separate from our service fees unless specifically included in your proposal.' },
+    { q: 'How long does a project take to complete?', a: 'Project timelines depend on the scope, complexity and requirements. We communicate the estimated delivery timeline before starting the project.' },
+    { q: 'Do you work with businesses outside Visakhapatnam?', a: 'Yes. We can collaborate remotely with businesses across India, depending on their project requirements.' },
   ],
 }
 

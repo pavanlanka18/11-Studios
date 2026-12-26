@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { faq } from './content/site.js'
-import { isVisible } from './lib/pending.js'
 import Nav from './components/Nav.jsx'
 import Opening from './sections/Opening.jsx'
 import About from './sections/About.jsx'
@@ -23,7 +21,7 @@ const SECTIONS = [
   { id: 'work', C: Work, show: true },
   { id: 'industries', C: Industries, show: true },
   { id: 'pricing', C: Pricing, show: true, nav: 'Pricing' },
-  { id: 'faq', C: Faq, show: faq.items.some(isVisible), nav: 'FAQ' },
+  { id: 'faq', C: Faq, show: true, nav: 'FAQ' },
 ].filter((s) => s.show)
 
 const NAV_LINKS = SECTIONS.filter((s) => s.nav).map((s) => ({ id: s.id, label: s.nav }))
