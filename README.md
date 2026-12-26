@@ -24,5 +24,4 @@ Every word lives in `src/content/site.js`, copied from `11-studio-agent-handoff/
 ## Still waiting on the owner
 
 Vector logo (then the 3D hero), showreel video, 3+ real projects, plan revisions / turnaround / limits,
-FAQ answers, WhatsApp + social links, privacy and terms, and a form backend (`src/lib/submitEnquiry.js`
-throws until one is connected, so the form never shows a false success).
+privacy and terms. The enquiry form opens WhatsApp with the message typed in (`src/lib/submitEnquiry.js`).

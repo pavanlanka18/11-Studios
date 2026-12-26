@@ -193,10 +193,8 @@ export const contact = {
   sub: 'We reply within 24 hours.',
   packages: ['Starter', 'Growth', 'Premium'],
   budgets: ['Under ₹5,000', '₹5,000–15,000', '₹15,000–50,000', '₹50,000+'],
-  button: 'Send enquiry',
-  sending: 'Sending…',
-  success: 'Thanks, your enquiry is in. We’ll reply within 24 hours.',
-  error: 'That didn’t go through. Your message is still here. Please try again, or email us at 11studio@gmail.com.',
+  button: 'Send on WhatsApp',
+  opened: 'WhatsApp should now be open with your enquiry typed in. Press send there to reach us. If it didn’t open, email us at 11studio@gmail.com.',
 }
 
 export const footer = {

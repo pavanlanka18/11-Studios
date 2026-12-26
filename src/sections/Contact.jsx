@@ -21,7 +21,7 @@ function Field({ id, label, required, error, wide, children }) {
 export default function Contact({ preset }) {
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [opened, setOpened] = useState(false)
   const form = useRef(null)
 
   // Pricing / service CTAs: prefill, scroll here and focus the first empty required field.
@@ -40,20 +40,14 @@ export default function Contact({ preset }) {
   }
   const blur = (k) => () => setErrors((er) => ({ ...er, [k]: validateEnquiry(values)[k] }))
 
-  async function onSubmit(e) {
+  function onSubmit(e) {
     e.preventDefault()
     const found = validateEnquiry(values)
     setErrors(found)
     const firstBad = REQUIRED.find((k) => found[k])
     if (firstBad) { form.current.elements[`f-${firstBad}`].focus(); return }
-    setStatus('sending')
-    try {
-      await submitEnquiry(values)
-      setStatus('success')
-      setValues(EMPTY)
-    } catch {
-      setStatus('error') // values are kept so nothing typed is lost
-    }
+    submitEnquiry(values)
+    setOpened(true) // values stay in case WhatsApp didn't open or the visitor comes back
   }
 
   const a11y = (k) => ({
@@ -115,17 +109,14 @@ export default function Contact({ preset }) {
               </select>
             </Field>
             <Field id="description" label="Project description (optional)" wide>
-              <textarea rows={4} {...a11y('description')} />
+              <textarea rows={4} maxLength={1000} {...a11y('description')} />
             </Field>
             <div className="form-foot">
-              <button type="submit" className="btn btn-hi" disabled={status === 'sending'}>
-                {status === 'sending' ? contact.sending : `${contact.button} →`}
-              </button>
+              <button type="submit" className="btn btn-hi">{contact.button} →</button>
               <span><span className="req" aria-hidden="true">*</span> Required</span>
             </div>
             <div aria-live="polite" className="form-foot" style={{ display: 'block' }}>
-              {status === 'success' && <p className="form-status ok">{contact.success}</p>}
-              {status === 'error' && <p className="form-status err" role="alert">{contact.error}</p>}
+              {opened && <p className="form-status ok">{contact.opened}</p>}
             </div>
           </form>
       </div>

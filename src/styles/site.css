@@ -77,7 +77,6 @@ h1, h2, h3, p { margin: 0; }
 .btn-ink { background: var(--ink); color: var(--text); }
 .btn-line { border-color: var(--line-2); }
 .btn-sm { min-height: 46px; padding: 0 20px; font-size: 15px; }
-.btn:disabled { opacity: 0.6; cursor: progress; }
 html[data-motion='on'] .btn { transition: transform 0.2s, background-color 0.2s; }
 html[data-motion='on'] .btn:hover { transform: translateY(-2px); }
 .btn-line:hover { border-color: var(--text); }
@@ -441,7 +440,7 @@ html[data-motion='on'] .faq-list details[open]::details-content { block-size: au
 .yl .socials a { background: var(--ink); border-color: var(--ink); color: var(--hi); }
 .yl .socials a:hover { background: transparent; color: var(--ink); }
 html[data-motion='on'] .socials a { transition: background-color 0.2s, color 0.2s; }
-.form { background: var(--ink); color: var(--text); border-radius: var(--radius); padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; box-shadow: 0 40px 80px rgba(11, 11, 11, 0.25); }
+.form { color-scheme: dark; background: var(--ink); color: var(--text); border-radius: var(--radius); padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; box-shadow: 0 40px 80px rgba(11, 11, 11, 0.25); }
 .form :focus-visible { outline-color: var(--hi); }
 .form-title { grid-column: 1 / -1; font-weight: 600; font-size: 24px; letter-spacing: -0.03em; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -453,7 +452,7 @@ html[data-motion='on'] .socials a { transition: background-color 0.2s, color 0.2
   background: var(--card-dk); color: var(--text); font: inherit; font-size: 16px;
 }
 .field textarea { resize: vertical; }
-.field select option { color: var(--ink); }
+.field select option { background: var(--card-dk); color: var(--text); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--hi); }
 .field [aria-invalid='true'] { border-color: var(--err); }
 .field-error { font-size: 14px; color: var(--err); }
@@ -462,7 +461,6 @@ html[data-motion='on'] .socials a { transition: background-color 0.2s, color 0.2
 .form-foot span { font-size: 14px; color: var(--body); }
 .form-status { padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; font-size: 16px; }
 .form-status.ok { border-color: var(--hi); }
-.form-status.err { border-color: var(--err); }
 @media (max-width: 1000px) { .contact { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .form, .contact-list { grid-template-columns: minmax(0, 1fr); } }
 
