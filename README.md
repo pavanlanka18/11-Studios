@@ -19,7 +19,7 @@ Every word lives in `src/content/site.js`, copied from `11-studio-agent-handoff/
 - `status: 'ready'` shows everywhere.
 - `status: 'draft'` (copy waiting for the owner's approval) and `'pending'` (missing) show only in `npm run dev`.
 - To approve draft copy, change its `status` to `'ready'`.
-- Sections with nothing ready (Showreel, Work, Credits) are hidden with their nav links, and section numbers close up.
+- Sections with nothing ready (Showreel, Work) are hidden with their nav links, and section numbers close up.
 
 ## Still waiting on the owner
 

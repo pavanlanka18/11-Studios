@@ -21,17 +21,33 @@ export const studio = {
 }
 
 export const hero = {
-  // The headline reads: lead + highlight (serif, lit yellow by the spotlight) + tail.
-  lead: 'We make creators & brands',
-  highlight: 'impossible',
-  tail: 'to ignore.',
-  tagline: 'Creative Ideas. Digital Experiences. Brand Growth.', // client
-  intro: 'We help businesses build powerful brands and grow their digital presence through creative content, strategic marketing and innovative digital solutions.', // client
-  primaryCta: 'Explore Our Services',
-  secondaryCta: 'Let’s Work Together',
+  label: 'Digital Marketing & Creative Agency',
+  lines: ['Grow Your Business.', 'Elevate Your Brand.'],
+  highlight: 'Drive Digital Growth.',
+  tagline: 'Creative Ideas. Digital Experiences. Brand Growth.', // client; shown in the footer
+  intro: 'At 11 Studio Media, we combine strategic digital marketing, creative content and innovative technology to help businesses build a powerful online presence and achieve meaningful growth.', // client
+  primaryCta: 'Let’s Grow Together',
+  secondaryCta: 'Explore Our Services',
   meta: ['Visakhapatnam, India', 'Est. 2025', '6 services · one team'],
-  hint: 'Move your cursor over the headline',
   tape: ['Impossible to ignore', 'Creative Ideas', 'Digital Experiences', 'Brand Growth'],
+}
+
+// Client's own words.
+export const about = {
+  label: 'About 11 Studio Media',
+  heading: 'More than an agency.',
+  highlight: 'Your creative partner.',
+  paragraphs: [
+    '11 Studio Media is an independent, full-service digital marketing and creative agency based in Visakhapatnam, India.',
+    'We bring together strategic digital marketing, social media management, branding, content production, website development and advertising to help businesses build powerful brands, connect with their audience and achieve meaningful growth.',
+    'Our approach is simple: understand your vision, create with purpose and grow together.',
+  ],
+  founder: { name: 'Ellabelli Priyatham', role: 'Founder & Creative Director' },
+  values: [
+    { title: 'Strategy First', text: 'Every project begins with understanding your business, audience and goals.' },
+    { title: 'Creative Excellence', text: 'Purposeful design, compelling content and innovative digital experiences.' },
+    { title: 'Growth-Focused Approach', text: 'Strategic solutions designed to improve visibility, engagement and business opportunities.' },
+  ],
 }
 
 // Client's own words.
@@ -68,25 +84,27 @@ export const pages = [
   { handle: '@ukorthovizag', name: 'Abdul D Khan', platform: 'instagram', followers: '2,406', photo: '/pages/ukorthovizag.webp', href: 'https://www.instagram.com/ukorthovizag/' },
 ]
 
-export const about = {
-  label: 'About the studio',
-  heading: 'Not just edits.',
-  highlight: 'Intent.',
-  body: {
-    status: 'draft',
-    paragraphs: [
-      '11 Studio Media is a multidisciplinary creative studio from Visakhapatnam, India, bringing storytelling, design, production and technology together under one roof. We started in 2025 with one laptop, an iPhone and a belief that every brand deserves work that looks world-class, whatever its size.',
-      'Every project starts with an idea and ends with a story people remember. We plan before we shoot, design with purpose, and edit every frame with intent.',
-    ],
-  },
-  approach: {
-    status: 'draft',
-    items: [
-      { title: 'Story first', text: 'Strategy and narrative come before cameras and software.' },
-      { title: 'One team, every format', text: 'Video, design, motion, web and marketing, made to work together.' },
-      { title: 'Built to perform', text: 'Made for the platforms where your audience actually is.' },
-    ],
-  },
+// Industries we offer services to, not a client list. Names also fill the enquiry form's Industry menu.
+// photo: Unsplash photo id (free licence), served resized from Unsplash's image CDN.
+export const industries = {
+  label: 'Industries we serve',
+  heading: 'Different Industries.',
+  highlight: 'One Vision for Growth.',
+  intro: 'Every business is unique. We create tailored digital marketing strategies that connect brands with the right audience, strengthen their online presence and drive business growth.',
+  cta: 'Get Marketing Solutions',
+  closing: 'Your Industry.',
+  closingHighlight: 'Our Expertise.',
+  closingCta: 'Let’s Discuss Your Business',
+  items: [
+    { name: 'Real Estate & Property', photo: 'photo-1613977257592-4871e5fcd7c4' },
+    { name: 'Healthcare & Wellness', photo: 'photo-1666886573583-9839aafe43cf' },
+    { name: 'Food & Hospitality', photo: 'photo-1517248135467-4c7edcad34c4' },
+    { name: 'Fashion & Retail', photo: 'photo-1729487151777-b4be9098ecbb' },
+    { name: 'Education & Training', photo: 'photo-1683319598210-d70486f2f996' },
+    { name: 'Interiors & Architecture', photo: 'photo-1758448755952-42b404bc6f39' },
+    { name: 'Beauty & Lifestyle', photo: 'photo-1515688594390-b649af70d282' },
+    { name: 'Startups & Local Businesses', photo: 'photo-1556761175-b413da4baf72' },
+  ],
 }
 
 export const services = {
@@ -110,20 +128,6 @@ export const services = {
   ],
 }
 
-export const why = {
-  lead: 'Why choose',
-  highlight: '11 Studio Media?',
-  label: '6 reasons',
-  items: [
-    'Creative and strategic thinking',
-    'Multiple digital services under one roof',
-    'Professional content and visual production',
-    'Business-focused marketing solutions',
-    'Consistent brand communication',
-    'Customized solutions for different business needs',
-  ],
-}
-
 export const pipeline = {
   label: 'How we work',
   heading: 'Our Creative',
@@ -139,9 +143,6 @@ export const pipeline = {
     { n: '05', name: 'Optimize', text: 'Review performance and improve results.' },
   ],
 }
-
-// Hidden until at least one real, permitted item exists. Never reuse the old site's unverified testimonials.
-export const credits = { heading: 'Good work. Better together.', testimonials: [], logos: [] }
 
 export const pricing = {
   label: 'Strategic social media management',

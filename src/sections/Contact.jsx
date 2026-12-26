@@ -1,11 +1,11 @@
 import Socials from '../components/Socials.jsx'
 import { useEffect, useRef, useState } from 'react'
-import { contact, services, studio } from '../content/site.js'
+import { contact, industries, services, studio } from '../content/site.js'
 import { isVisible } from '../lib/pending.js'
 import { submitEnquiry } from '../lib/submitEnquiry.js'
 import { validateEnquiry } from '../lib/validateEnquiry.js'
 
-const EMPTY = { name: '', phone: '', company: '', service: '', package: '', budget: '', description: '' }
+const EMPTY = { name: '', phone: '', company: '', industry: '', service: '', package: '', budget: '', description: '' }
 const REQUIRED = ['name', 'phone', 'service']
 
 function Field({ id, label, required, error, wide, children }) {
@@ -27,7 +27,7 @@ export default function Contact({ preset }) {
   // Pricing / service CTAs: prefill, scroll here and focus the first empty required field.
   useEffect(() => {
     if (!preset) return
-    const next = { ...values, ...(preset.service && { service: preset.service }), ...(preset.package && { package: preset.package }) }
+    const next = { ...values, ...(preset.service && { service: preset.service }), ...(preset.package && { package: preset.package }), ...(preset.industry && { industry: preset.industry }) }
     setValues(next)
     document.getElementById('contact')?.scrollIntoView()
     const first = REQUIRED.find((k) => !next[k]?.trim())
@@ -87,6 +87,13 @@ export default function Contact({ preset }) {
             </Field>
             <Field id="company" label="Company name (optional)" wide>
               <input type="text" autoComplete="organization" {...a11y('company')} />
+            </Field>
+            <Field id="industry" label="Industry (optional)" wide>
+              <select {...a11y('industry')}>
+                <option value="">Choose an industry</option>
+                {industries.items.map((i) => <option key={i.name}>{i.name}</option>)}
+                <option>Other</option>
+              </select>
             </Field>
             <Field id="service" label="Service" required error={errors.service} wide>
               <select {...a11y('service')}>

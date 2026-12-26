@@ -1,37 +1,29 @@
-import { about, studio } from '../content/site.js'
-import { isVisible, pendingClass } from '../lib/pending.js'
-import DevFlag from '../components/DevFlag.jsx'
+import { about } from '../content/site.js'
 
 export default function About() {
-  const { body, approach } = about
   return (
     <section id="about" className="pp" aria-labelledby="about-title">
       <div className="wrap section about">
-        <div className="about-head">
-          <span className="mono muted">{about.label}</span>
-          <h2 id="about-title" className="h2 xl">{about.heading} <span className="serif">{about.highlight}</span></h2>
-          <div className="pills mono"><span>{studio.location}</span><span>Est. {studio.founded}</span></div>
+        <div className="head-title">
+          <p className="mono muted">{about.label}</p>
+          <h2 id="about-title" className="h2">{about.heading}<br /><span className="serif">{about.highlight}</span></h2>
         </div>
-        {isVisible(body) && (
-          <div className={`about-body ${pendingClass(body)}`}>
-            {body.paragraphs.map((p) => <p key={p}>{p}</p>)}
-            <DevFlag item={body} />
+        <div className="about-body">
+          {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          <div className="about-founder">
+            <p className="h3">{about.founder.name}</p>
+            <p>{about.founder.role}</p>
           </div>
-        )}
-        {isVisible(approach) && (
-          <div className={`about-approach ${pendingClass(approach)}`}>
-            <ol className="approach">
-              {approach.items.map((a, i) => (
-                <li key={a.title}>
-                  <span className="serif approach-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="h3">{a.title}</h3>
-                  <p>{a.text}</p>
-                </li>
-              ))}
-            </ol>
-            <DevFlag item={approach} />
-          </div>
-        )}
+        </div>
+        <ol className="values">
+          {about.values.map((v, i) => (
+            <li key={v.title}>
+              <span className="serif value-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="h3">{v.title}</h3>
+              <p>{v.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

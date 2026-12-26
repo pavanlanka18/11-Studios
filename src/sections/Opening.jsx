@@ -1,28 +1,4 @@
-import { useEffect, useRef } from 'react'
 import { hero, services } from '../content/site.js'
-
-const Headline = () => <>{hero.lead} <span className="serif">{hero.highlight}</span> {hero.tail}</>
-
-// The lit copy of the headline is clipped to a circle at --x/--y; pointer moves write those vars directly (no re-render).
-function useSpotlight() {
-  const box = useRef(null)
-  useEffect(() => {
-    const el = box.current
-    let frame = 0
-    let pos = null
-    const paint = () => { frame = 0; el.style.setProperty('--x', `${pos[0]}px`); el.style.setProperty('--y', `${pos[1]}px`); el.classList.add('is-live') }
-    const move = (e) => {
-      const r = el.getBoundingClientRect()
-      pos = [e.clientX - r.left, e.clientY - r.top]
-      frame ||= requestAnimationFrame(paint)
-    }
-    const leave = () => { cancelAnimationFrame(frame); frame = 0; el.style.removeProperty('--x'); el.style.removeProperty('--y'); el.classList.remove('is-live') }
-    el.addEventListener('pointermove', move)
-    el.addEventListener('pointerleave', leave)
-    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); cancelAnimationFrame(frame) }
-  }, [])
-  return box
-}
 
 function Tape({ items, className, sep }) {
   const row = [...items, ...items, ...items, ...items]
@@ -37,25 +13,17 @@ function Tape({ items, className, sep }) {
 }
 
 export default function Opening() {
-  const spot = useSpotlight()
   return (
     <>
       <section id="opening" className="hero wrap" aria-labelledby="opening-title">
         <div className="hero-grid">
           <div className="hero-copy">
-            <div className="spot-box" ref={spot}>
-              <h1 id="opening-title" className="hero-title"><Headline /></h1>
-              <p className="hero-title spot-lit" aria-hidden="true"><Headline /></p>
-            </div>
-            <div className="hero-foot">
-              <div className="hero-intro">
-                <p className="serif tagline">{hero.tagline}</p>
-                <p className="muted">{hero.intro}</p>
-              </div>
-              <div className="ctas">
-                <a href="#services" className="btn btn-light">{hero.primaryCta}</a>
-                <a href="#contact" className="btn btn-line">{hero.secondaryCta}</a>
-              </div>
+            <p className="mono hi">{hero.label}</p>
+            <h1 id="opening-title" className="hero-title">{hero.lines.map((l) => <span key={l}>{l} </span>)}<span className="hi">{hero.highlight}</span></h1>
+            <p className="hero-intro muted">{hero.intro}</p>
+            <div className="ctas">
+              <a href="#contact" className="btn btn-hi">{hero.primaryCta} <span aria-hidden="true">→</span></a>
+              <a href="#services" className="btn btn-line">{hero.secondaryCta}</a>
             </div>
           </div>
           <div className="hero-mark" aria-hidden="true">
@@ -64,7 +32,6 @@ export default function Opening() {
         </div>
         <div className="hero-meta mono">
           {hero.meta.map((m) => <span key={m}>{m}</span>)}
-          <span className="hover-only">{hero.hint}</span>
         </div>
       </section>
 
