@@ -26,9 +26,7 @@ export default function Opening() {
               <a href="#services" className="btn btn-line">{hero.secondaryCta}</a>
             </div>
           </div>
-          <div className="hero-mark" aria-hidden="true">
-            <img src="/brand/eleven-mark.webp" alt="" width="470" height="610" fetchPriority="high" />
-          </div>
+          <img className="hero-img" src="/brand/hero-poster.webp" alt="11 Studio Creative Media sign in metal letters: digital marketing, branding, advertising" width="916" height="1064" fetchPriority="high" />
         </div>
         <div className="hero-meta mono">
           {hero.meta.map((m) => <span key={m}>{m}</span>)}

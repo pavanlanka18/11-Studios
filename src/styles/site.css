@@ -125,19 +125,17 @@ html[data-motion='on'] .btn:hover { transform: translateY(-2px); }
 
 /* Hero */
 .hero { padding-top: clamp(40px, 6vw, 72px); padding-bottom: 120px; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.5fr); gap: 32px; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 32px; align-items: center; }
 .hero-copy { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 .hero-title { font-weight: 600; font-size: clamp(1.9rem, 0.9rem + 4.6vw, 5.8rem); line-height: 1.06; letter-spacing: -0.045em; color: #FFFFFF; }
 .hero-title span { display: block; }
 .hero-intro { max-width: 600px; font-size: 19px; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero-mark { position: relative; display: flex; justify-content: center; align-items: center; min-height: 460px; }
-.hero-mark::before { content: ''; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 225, 77, 0.22), rgba(255, 225, 77, 0) 65%); }
-.hero-mark img { position: relative; height: 420px; width: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.8)); }
+.hero-img { width: 85%; justify-self: end; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
 .hero-meta { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--faint); }
 @media (max-width: 1050px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-mark { display: none; }
+  .hero-img { width: 100%; max-width: 480px; justify-self: start; }
 }
 
 /* Crossing caution tapes */
