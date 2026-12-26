@@ -406,13 +406,10 @@ a.page-handle:hover { text-decoration: underline; }
 .plan-inc li { display: flex; gap: 10px; }
 .plan-inc svg { flex: none; margin-top: 3px; color: var(--hi); }
 .plan.featured .plan-inc svg { color: var(--ink); }
-.plan-terms { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
-.plan.featured .plan-inc, .plan.featured .plan-terms { border-color: rgba(11, 11, 11, 0.2); }
-.plan-terms div { display: flex; justify-content: space-between; gap: 12px; }
-.plan-terms dt { color: var(--body); }
-.plan.featured .plan-terms dt { color: #3A3520; }
-.plan-terms dd { margin: 0; font-weight: 600; text-align: right; }
+.plan.featured .plan-inc { border-color: rgba(11, 11, 11, 0.2); }
 .plan .btn { margin-top: auto; width: 100%; }
+.plan-wa { align-self: center; }
+.plan.featured :focus-visible { outline-color: var(--ink); }
 @media (max-width: 1000px) { .plans { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
 
 /* FAQ */

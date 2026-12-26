@@ -144,23 +144,23 @@ export const pipeline = {
 export const credits = { heading: 'Good work. Better together.', testimonials: [], logos: [] }
 
 export const pricing = {
-  heading: 'Plans that',
-  highlight: 'grow with you.',
-  sub: 'No hidden fees.',
+  label: 'Strategic social media management',
+  heading: 'Social media',
+  highlight: 'management packages',
+  sub: 'Grow your brand. Build your presence. Get more customers. A clear monthly service structure designed to help businesses build an online presence, engage their audience, and generate predictable enquiries.',
   plans: [
-    { key: 'Starter', price: '₹4,999', note: 'per month · Individual creators', cta: 'Choose Starter' },
-    { key: 'Growth', price: '₹14,999', note: 'per month · Growing brands', cta: 'Choose Growth', featured: true, badge: 'Most popular' },
-    { key: 'Custom', price: 'Custom', note: 'Custom quote · Established businesses', cta: 'Get a Custom Quote' },
-  ],
-  // One value per plan, in plan order. null = TODO(owner): shown as PENDING in dev, blank in production.
-  rows: [
-    { label: 'Billing', cells: ['Per month', 'Per month', 'Tailored'] },
-    { label: 'Deliverables', cells: ['1 video per week', '4 videos per month', 'Unlimited deliverables'] },
-    { label: 'Included', cells: ['Basic colour grade · Cuts + subtitles · Thumbnail design', 'Advanced editing · Motion graphics · Content strategy · Priority support · Monthly review call', 'Dedicated workflow · Full brand production · Brand strategy · Analytics & reports · Direct access to the team'] },
-    { label: 'Revisions', cells: [null, null, null] },
-    { label: 'Turnaround', cells: ['48-hour delivery', null, null] },
-    { label: 'Not included', cells: [null, null, null] },
-    { label: 'Minimum term', cells: [null, null, null] },
+    {
+      key: 'Starter', price: '₹7,999', note: 'For small businesses establishing a professional social media presence.',
+      included: ['8 static posts per month', '4 Instagram stories per month', '4 reels per month', 'Basic graphic designing', 'Caption writing and hashtag research', 'Monthly content calendar', 'Scheduling & Instagram/Facebook management', 'Monthly performance report'],
+    },
+    {
+      key: 'Growth', price: '₹14,999', note: 'For brands looking to improve reach, engagement and brand awareness.', featured: true, badge: 'Most popular',
+      included: ['12 creative posts per month', '8 reels per month', '12 Instagram stories per month', 'Professional graphic designing and reel editing', 'Captions and hashtag strategy', 'Content calendar and scheduling', 'Instagram and Facebook management', 'Community management', 'Monthly analytics report', 'Competitor analysis'],
+    },
+    {
+      key: 'Premium', price: '₹24,999', note: 'For businesses aiming to scale their online presence and generate more enquiries.', badge: 'High impact',
+      included: ['16 premium posts per month', '12 professionally edited reels per month', '20 stories per month', 'Advanced creative designing', 'Content strategy and planning', 'Instagram and Facebook management', 'Community management', 'Engagement and audience growth strategy', 'Competitor research', 'Monthly performance report', 'Monthly strategy consultation', 'Lead-generation content strategy'],
+    },
   ],
 }
 
@@ -172,7 +172,7 @@ export const faq = {
     { q: 'How do I start a project?', a: 'Tell us about your project through the form below, or call us on +91 88863 11223. We reply within 24 hours to set up a short discovery call.', status: 'ready' },
     { q: 'How long does production take?', a: null, status: 'pending' },
     { q: 'Are revisions included?', a: null, status: 'pending' },
-    { q: 'Can I request a custom package?', a: 'Yes. Choose “Get a Custom Quote” and tell us what you need, and we’ll put together a plan and price for you.', status: 'ready' },
+    { q: 'Can I request a custom package?', a: 'Yes. Send us an enquiry through the form below, tell us what you need, and we’ll put together a plan and price for you.', status: 'ready' },
     { q: 'What services does 11 Studio Media provide?', a: 'Digital marketing, branding and graphic design, video production and motion graphics, social media management, website design and development, and advertising and performance marketing.', status: 'ready' },
     { q: 'What happens after project delivery?', a: null, status: 'pending' },
     { q: 'How does the payment process work?', a: null, status: 'pending' },
@@ -186,7 +186,7 @@ export const contact = {
   tagline: 'Let’s grow your brand together.', // client
   formTitle: 'Tell us about your project',
   sub: 'We reply within 24 hours.',
-  packages: ['Starter', 'Growth', 'Custom'],
+  packages: ['Starter', 'Growth', 'Premium'],
   budgets: ['Under ₹5,000', '₹5,000–15,000', '₹15,000–50,000', '₹50,000+'],
   button: 'Send enquiry',
   sending: 'Sending…',
