@@ -149,6 +149,15 @@ html[data-motion='on'] .btn:hover { transform: translateY(-2px); }
 .tape-b .tape-row i { font-family: var(--sans); font-weight: 700; }
 html[data-motion='on'] .tape-row { animation: tape 38s linear infinite; }
 html[data-motion='on'] .tape-b .tape-row { animation-direction: reverse; }
+/* Narrow screens: the tapes meet at the left edge instead of crossing over each other's words. */
+@media (max-width: 760px) {
+  .tapes { height: calc(150px + 7vw); margin-top: -56px; }
+  .tape { line-height: 26px; }
+  .tape-a { top: calc(12px + 2.5vw); transform: rotate(-2.5deg); padding: 10px 0; font-size: 18px; }
+  .tape-b { top: calc(52px + 6vw); transform: rotate(1.5deg); padding: 10px 0; font-size: 22px; }
+  .tape-row span { padding: 0 14px; }
+  .tape-row i { padding-left: 14px; }
+}
 @keyframes tape { to { transform: translateX(-50%); } }
 
 /* About */
@@ -168,14 +177,20 @@ html[data-motion='on'] .tape-b .tape-row { animation-direction: reverse; }
 .statement .hi { color: var(--hi); }
 /* Grey words light up white under the pointer, and fade back after it leaves. */
 .statement .word { transition: color .6s; }
-.statement .word:hover { color: var(--paper); transition-duration: .1s; }
+@media (hover: hover) { .statement .word:hover { color: var(--paper); transition-duration: .1s; } }
 /* One row on desktop: Creativity + Technology + Marketing strategy = Growth. */
 .equation { margin-top: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(12px, 1.4vw, 22px); font-size: clamp(1.4rem, 0.7rem + 1.35vw, 2.2rem); font-weight: 600; letter-spacing: -0.03em; }
+.eq-term { display: inline-flex; align-items: center; gap: inherit; }
 .eq-sign { font-size: 1.3em; line-height: 1; }
 .chip-lg { padding: 0.25em 0.7em; border: 1px solid var(--line-2); border-radius: 999px; white-space: nowrap; }
 .chip-lg.solid { background: var(--hi); color: var(--ink); border-color: var(--hi); }
 .goals { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .goals li { padding: 24px 24px 0 0; display: flex; flex-direction: column; gap: 8px; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
+@media (max-width: 760px) {
+  .statement { font-size: clamp(1.7rem, 1rem + 3.4vw, 2.2rem); line-height: 1.14; letter-spacing: -0.035em; }
+  .equation { margin-top: 36px; gap: 12px 8px; font-size: 17px; }
+  .goals { margin-top: 40px; }
+}
 @media (max-width: 760px) { .goals { grid-template-columns: minmax(0, 1fr); } .goals li { padding-bottom: 20px; border-bottom: 1px solid var(--line); } }
 
 /* Services bento */
@@ -360,6 +375,28 @@ a.page-handle:hover { text-decoration: underline; }
 .page-link { align-self: flex-start; font-weight: 700; font-size: 15px; padding: 4px 0; color: var(--pp-text); }
 @media (max-width: 1024px) { .reel-row { grid-auto-columns: calc((100% - 2 * 16px) / 3); } }
 @media (max-width: 720px) { .reel-row { grid-auto-columns: 62%; } }
+
+/* Reel story viewer: 90% of the screen height, 9:16, never wider than the screen. */
+.story { width: min(100vw, 90dvh * 9 / 16); height: 90dvh; max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #000; color: #FFFFFF; }
+.story::backdrop { background: rgba(0, 0, 0, 0.92); }
+.story-stage { position: relative; height: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.story video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.story button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.story-zone { position: absolute; inset-block: 0; }
+.story-zone.prev { left: 0; width: 33%; }
+.story-zone.next { right: 0; width: 67%; }
+.story-zone:focus-visible { outline-offset: -4px; }
+.story-top, .story-caption { position: absolute; inset-inline: 0; pointer-events: none; }
+.story-top { top: 0; padding: 12px 12px 36px; background: linear-gradient(rgba(0, 0, 0, 0.65), transparent); }
+.story-bars { display: flex; gap: 4px; }
+.story-bars span { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, 0.35); }
+.story-bars i { display: block; height: 100%; background: #FFFFFF; transform-origin: left; }
+.story-head { margin-top: 6px; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.story-head img { height: 30px; width: auto; }
+.story-head strong { flex: 1; font-weight: 600; }
+.story-head button { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; pointer-events: auto; }
+.story-caption { bottom: 0; padding: 56px 18px 20px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.75)); font-size: 15px; }
+.story-caption .h3 { font-size: 19px; }
 
 /* Industries */
 .ind-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

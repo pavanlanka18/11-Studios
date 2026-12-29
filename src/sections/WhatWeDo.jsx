@@ -10,13 +10,15 @@ export default function WhatWeDo() {
       </h2>
       <p className="equation" aria-label={`${w.ingredients.join(' plus ')} equals ${w.result}`}>
         {w.ingredients.map((t, i) => (
-          <Fragment key={t}>
-            {i > 0 && <span className="serif hi eq-sign" aria-hidden="true">+</span>}
-            <span className="chip-lg" aria-hidden="true">{t}</span>
-          </Fragment>
+          <span key={t} className="eq-term" aria-hidden="true">
+            {i > 0 && <span className="serif hi eq-sign">+</span>}
+            <span className="chip-lg">{t}</span>
+          </span>
         ))}
-        <span className="serif hi eq-sign" aria-hidden="true">=</span>
-        <span className="chip-lg solid" aria-hidden="true">{w.result}</span>
+        <span className="eq-term" aria-hidden="true">
+          <span className="serif hi eq-sign">=</span>
+          <span className="chip-lg solid">{w.result}</span>
+        </span>
       </p>
       <ol className="goals">
         {w.goals.map((g, i) => (

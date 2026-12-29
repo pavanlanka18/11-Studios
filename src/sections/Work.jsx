@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { pages, projects, services, studio, work } from '../content/site.js'
 import { SHOW_PENDING } from '../lib/pending.js'
 import DevFlag from '../components/DevFlag.jsx'
+import Story from '../components/Story.jsx'
 
 const categoryName = (id) => services.items.find((s) => s.id === id)?.name ?? id
 
@@ -29,12 +30,16 @@ document.addEventListener('keydown', unmutePlaying, true)
 
 function start(v) {
   v.muted = false
-  v.play().catch(() => { v.muted = true; v.play().catch(() => {}) })
+  // Only a sound block falls back to muted; an interrupted play (paused or switched reel) must stay as it is.
+  v.play().catch((e) => { if (e.name === 'NotAllowedError') { v.muted = true; v.play().catch(() => {}) } })
 }
+
+// Phones and touch screens open reels in the full-screen story viewer; a mouse keeps hover-to-play in the row.
+const opensStory = () => matchMedia('(max-width: 720px), (hover: none)').matches
 
 // Hover plays with sound from where it last paused; leaving or hovering another reel pauses it. Click or tap toggles.
 // The play button hides while playing (it stays focusable as the pause control). A stub shows the button only.
-function Media({ src, ratio, label, runtime, video, title }) {
+function Media({ src, ratio, label, runtime, video, title, onOpen }) {
   const ref = useRef(null)
   const [playing, setPlaying] = useState(false)
   const cls = 'play-sq'
@@ -52,9 +57,9 @@ function Media({ src, ratio, label, runtime, video, title }) {
     )
   }
 
-  const toggle = () => { const v = ref.current; if (v.paused) start(v); else if (v.muted) v.muted = false; else v.pause() }
+  const toggle = () => { if (opensStory()) return onOpen(); const v = ref.current; if (v.paused) start(v); else if (v.muted) v.muted = false; else v.pause() }
   const hover = (on) => {
-    if (document.documentElement.dataset.motion !== 'on') return
+    if (document.documentElement.dataset.motion !== 'on' || opensStory()) return
     if (on) start(ref.current); else ref.current.pause()
   }
   return (
@@ -67,10 +72,10 @@ function Media({ src, ratio, label, runtime, video, title }) {
   )
 }
 
-function Reel({ p }) {
+function Reel({ p, onOpen }) {
   return (
     <article className="reel-card" id={`reel-${p.slug}`}>
-      <Media src={p.thumb} ratio="9:16" label="Reel · 9:16" runtime={p.runtime} video={p.video} title={p.title} />
+      <Media src={p.thumb} ratio="9:16" label="Reel · 9:16" runtime={p.runtime} video={p.video} title={p.title} onOpen={onOpen} />
       <h3 className="h3">{p.title}</h3>
       <p className="mono faint" style={{ margin: 0 }}>{categoryName(p.category)}</p>
       <p className="muted" style={{ margin: 0 }}>{p.client ? `${p.client} · ` : ''}{p.oneLine}</p>
@@ -177,12 +182,15 @@ function Part({ label, pending, children }) {
 // Reels row and pages grid are also shown in the service pop-ups (Services.jsx).
 export function ReelRow() {
   const real = projects.length >= work.minimum
+  const [story, setStory] = useState(null)
+  const playable = projects.filter((p) => p.video)
   return (
     <>
       {/* Focusable so keyboard users can scroll the row with arrow keys on narrow screens. */}
       <div className="reel-row" tabIndex={0} role="region" aria-label="Reels">
-        {(real ? projects : REEL_STUBS).map((p) => <Reel key={p.slug} p={p} />)}
+        {(real ? projects : REEL_STUBS).map((p) => <Reel key={p.slug} p={p} onOpen={() => setStory(playable.indexOf(p))} />)}
       </div>
+      {story !== null && <Story reels={playable} first={story} start={start} onClose={() => setStory(null)} />}
       {!real && <DevFlag item={{ status: 'pending' }}>Pending · 3+ real reels</DevFlag>}
     </>
   )
